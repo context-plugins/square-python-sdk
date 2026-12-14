@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -426,7 +427,7 @@ class AsyncMerchantCustomAttributes:
         self,
         body: BulkDeleteMerchantCustomAttributesRequest | BulkDeleteMerchantCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkDeleteMerchantCustomAttributesResponse:
         """Deletes `custom attributes <entity:CustomAttribute>`__ for a merchant as a bulk operation. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -450,7 +451,7 @@ class AsyncMerchantCustomAttributes:
         self,
         body: BulkUpsertMerchantCustomAttributesRequest | BulkUpsertMerchantCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpsertMerchantCustomAttributesResponse:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for a merchant as a bulk operation. Use
         this endpoint to set the value of one or more custom attributes for a merchant. A custom attribute is based on a
@@ -482,7 +483,7 @@ class AsyncMerchantCustomAttributes:
         self,
         body: CreateMerchantCustomAttributeDefinitionRequest | CreateMerchantCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateMerchantCustomAttributeDefinitionResponse:
         """Creates a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with a merchant connecting
@@ -510,7 +511,7 @@ class AsyncMerchantCustomAttributes:
         )
 
     async def delete_merchant_custom_attribute(
-        self, merchant_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, merchant_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteMerchantCustomAttributeResponse:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a merchant. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -535,7 +536,7 @@ class AsyncMerchantCustomAttributes:
         )
 
     async def delete_merchant_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteMerchantCustomAttributeDefinitionResponse:
         """Deletes a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. Deleting a custom attribute definition also deletes the corresponding custom attribute from the
@@ -563,7 +564,7 @@ class AsyncMerchantCustomAttributes:
         visibility_filter: VisibilityFilterOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMerchantCustomAttributeDefinitionsResponse:
         """Lists the merchant-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account. When all response pages are retrieved, the results include all custom attribute
@@ -601,7 +602,7 @@ class AsyncMerchantCustomAttributes:
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListMerchantCustomAttributesResponse:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a merchant. You can use the
         ``with_definitions`` query parameter to also retrieve custom attribute definitions in the same call. When all
@@ -649,7 +650,7 @@ class AsyncMerchantCustomAttributes:
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveMerchantCustomAttributeResponse:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a merchant. You can use the
         ``with_definition`` query parameter to also retrieve the custom attribute definition in the same call. To
@@ -684,7 +685,7 @@ class AsyncMerchantCustomAttributes:
         )
 
     async def retrieve_merchant_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveMerchantCustomAttributeDefinitionResponse:
         """Retrieves a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. To retrieve a custom attribute definition created by another application, the ``visibility``
@@ -716,7 +717,7 @@ class AsyncMerchantCustomAttributes:
         key: str,
         body: UpdateMerchantCustomAttributeDefinitionRequest | UpdateMerchantCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateMerchantCustomAttributeDefinitionResponse:
         """Updates a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to update the following fields: ``name``, ``description``, ``visibility``, or
@@ -747,7 +748,7 @@ class AsyncMerchantCustomAttributes:
         key: str,
         body: UpsertMerchantCustomAttributeRequest | UpsertMerchantCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertMerchantCustomAttributeResponse:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a merchant. Use this endpoint to set
         the value of a custom attribute for a specified merchant. A custom attribute is based on a custom attribute
@@ -1067,7 +1068,8 @@ class MerchantCustomAttributesWithRawResponse(SecuredRawResponse[RawClient, Serv
             url_template=self._server.default("/v2/merchants/{merchant_id}/custom-attributes/{key}"),
             path_params=[param[str]("merchant_id", merchant_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=json_decoder[RetrieveMerchantCustomAttributeResponse],
@@ -1185,7 +1187,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: BulkDeleteMerchantCustomAttributesRequest | BulkDeleteMerchantCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkDeleteMerchantCustomAttributesResponse, RawError]:
         """Deletes `custom attributes <entity:CustomAttribute>`__ for a merchant as a bulk operation. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -1215,7 +1217,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: BulkUpsertMerchantCustomAttributesRequest | BulkUpsertMerchantCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpsertMerchantCustomAttributesResponse, RawError]:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for a merchant as a bulk operation. Use
         this endpoint to set the value of one or more custom attributes for a merchant. A custom attribute is based on a
@@ -1253,7 +1255,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: CreateMerchantCustomAttributeDefinitionRequest | CreateMerchantCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateMerchantCustomAttributeDefinitionResponse, RawError]:
         """Creates a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with a merchant connecting
@@ -1285,7 +1287,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_merchant_custom_attribute(
-        self, merchant_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, merchant_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteMerchantCustomAttributeResponse, RawError]:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a merchant. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -1312,7 +1314,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_merchant_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteMerchantCustomAttributeDefinitionResponse, RawError]:
         """Deletes a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. Deleting a custom attribute definition also deletes the corresponding custom attribute from the
@@ -1342,7 +1344,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         visibility_filter: VisibilityFilterOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMerchantCustomAttributeDefinitionsResponse, RawError]:
         """Lists the merchant-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account. When all response pages are retrieved, the results include all custom attribute
@@ -1385,7 +1387,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListMerchantCustomAttributesResponse, RawError]:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a merchant. You can use the
         ``with_definitions`` query parameter to also retrieve custom attribute definitions in the same call. When all
@@ -1435,7 +1437,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveMerchantCustomAttributeResponse, RawError]:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a merchant. You can use the
         ``with_definition`` query parameter to also retrieve the custom attribute definition in the same call. To
@@ -1465,7 +1467,8 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default("/v2/merchants/{merchant_id}/custom-attributes/{key}"),
             path_params=[param[str]("merchant_id", merchant_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=async_json_decoder[RetrieveMerchantCustomAttributeResponse],
@@ -1474,7 +1477,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def retrieve_merchant_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveMerchantCustomAttributeDefinitionResponse, RawError]:
         """Retrieves a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. To retrieve a custom attribute definition created by another application, the ``visibility``
@@ -1508,7 +1511,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpdateMerchantCustomAttributeDefinitionRequest | UpdateMerchantCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateMerchantCustomAttributeDefinitionResponse, RawError]:
         """Updates a merchant-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to update the following fields: ``name``, ``description``, ``visibility``, or
@@ -1544,7 +1547,7 @@ class AsyncMerchantCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpsertMerchantCustomAttributeRequest | UpsertMerchantCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertMerchantCustomAttributeResponse, RawError]:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a merchant. Use this endpoint to set
         the value of a custom attribute for a specified merchant. A custom attribute is based on a custom attribute

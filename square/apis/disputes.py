@@ -7,6 +7,7 @@ from ..core import (
     ApiResult,
     AsyncFileInput,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     FileInput,
     RawClient,
     RawError,
@@ -266,7 +267,7 @@ class AsyncDisputes:
         self._with_raw_response = AsyncDisputesWithRawResponse(client, server, auth)
 
     async def accept_dispute(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> AcceptDisputeResponse:
         """Accepts the loss on a dispute. Square returns the disputed amount to the cardholder and updates the dispute
         state to ACCEPTED.
@@ -292,7 +293,7 @@ class AsyncDisputes:
         *,
         request: CreateDisputeEvidenceFileRequest | CreateDisputeEvidenceFileRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateDisputeEvidenceFileResponse:
         """Uploads a file to use as evidence in a dispute challenge. The endpoint accepts HTTP multipart/form-data file
         uploads in HEIC, HEIF, JPEG, PDF, PNG, and TIFF formats.
@@ -320,7 +321,7 @@ class AsyncDisputes:
         dispute_id: str,
         body: CreateDisputeEvidenceTextRequest | CreateDisputeEvidenceTextRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateDisputeEvidenceTextResponse:
         """Uploads text to use as evidence for a dispute challenge.
 
@@ -343,7 +344,7 @@ class AsyncDisputes:
         )
 
     async def delete_dispute_evidence(
-        self, dispute_id: str, evidence_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, evidence_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteDisputeEvidenceResponse:
         """Removes specified evidence from a dispute. Square does not send the bank any evidence that is removed.
 
@@ -365,7 +366,7 @@ class AsyncDisputes:
         )
 
     async def list_dispute_evidence(
-        self, dispute_id: str, *, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, cursor: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListDisputeEvidenceResponse:
         """Returns a list of evidence associated with a dispute.
 
@@ -394,7 +395,7 @@ class AsyncDisputes:
         cursor: str | None = None,
         states: DisputeStateOrStr | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDisputesResponse:
         """Returns a list of disputes associated with a particular account.
 
@@ -420,7 +421,7 @@ class AsyncDisputes:
         )
 
     async def retrieve_dispute(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveDisputeResponse:
         """Returns details about a specific dispute.
 
@@ -437,7 +438,7 @@ class AsyncDisputes:
         return unwrap(await self._with_raw_response.retrieve_dispute(dispute_id, request_options=request_options))
 
     async def retrieve_dispute_evidence(
-        self, dispute_id: str, evidence_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, evidence_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveDisputeEvidenceResponse:
         """Returns the metadata for the evidence specified in the request URL path.
 
@@ -462,7 +463,7 @@ class AsyncDisputes:
         )
 
     async def submit_evidence(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> SubmitEvidenceResponse:
         """Submits evidence to the cardholder's bank.
 
@@ -748,7 +749,7 @@ class DisputesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def accept_dispute(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[AcceptDisputeResponse, RawError]:
         """Accepts the loss on a dispute. Square returns the disputed amount to the cardholder and updates the dispute
         state to ACCEPTED.
@@ -780,7 +781,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         request: CreateDisputeEvidenceFileRequest | CreateDisputeEvidenceFileRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateDisputeEvidenceFileResponse, RawError]:
         """Uploads a file to use as evidence in a dispute challenge. The endpoint accepts HTTP multipart/form-data file
         uploads in HEIC, HEIF, JPEG, PDF, PNG, and TIFF formats.
@@ -816,7 +817,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         dispute_id: str,
         body: CreateDisputeEvidenceTextRequest | CreateDisputeEvidenceTextRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateDisputeEvidenceTextResponse, RawError]:
         """Uploads text to use as evidence for a dispute challenge.
 
@@ -842,7 +843,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def delete_dispute_evidence(
-        self, dispute_id: str, evidence_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, evidence_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteDisputeEvidenceResponse, RawError]:
         """Removes specified evidence from a dispute. Square does not send the bank any evidence that is removed.
 
@@ -866,7 +867,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def list_dispute_evidence(
-        self, dispute_id: str, *, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, cursor: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListDisputeEvidenceResponse, RawError]:
         """Returns a list of evidence associated with a dispute.
 
@@ -897,7 +898,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         cursor: str | None = None,
         states: DisputeStateOrStr | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDisputesResponse, RawError]:
         """Returns a list of disputes associated with a particular account.
 
@@ -928,7 +929,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_dispute(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveDisputeResponse, RawError]:
         """Returns details about a specific dispute.
 
@@ -950,7 +951,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_dispute_evidence(
-        self, dispute_id: str, evidence_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, evidence_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveDisputeEvidenceResponse, RawError]:
         """Returns the metadata for the evidence specified in the request URL path.
 
@@ -976,7 +977,7 @@ class AsyncDisputesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def submit_evidence(
-        self, dispute_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, dispute_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[SubmitEvidenceResponse, RawError]:
         """Submits evidence to the cardholder's bank.
 

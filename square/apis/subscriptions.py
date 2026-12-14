@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -363,7 +364,7 @@ class AsyncSubscriptions:
         self,
         body: BulkSwapPlanRequest | BulkSwapPlanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkSwapPlanResponse:
         """Schedules a plan variation change for all active subscriptions under a given plan variation. For more
         information, see `Swap Subscription Plan Variations
@@ -383,7 +384,7 @@ class AsyncSubscriptions:
         return unwrap(await self._with_raw_response.bulk_swap_plan(body, request_options=request_options))
 
     async def cancel_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelSubscriptionResponse:
         """Schedules a ``CANCEL`` action to cancel an active subscription. This sets the ``canceled_date`` field to the
         end of the active billing period. After this date, the subscription status changes from ACTIVE to CANCELED.
@@ -407,7 +408,7 @@ class AsyncSubscriptions:
         subscription_id: str,
         body: ChangeBillingAnchorDateRequest | ChangeBillingAnchorDateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ChangeBillingAnchorDateResponse:
         """Changes the `billing anchor date
         <https://developer.squareup.com/docs/subscriptions-api/subscription-billing#billing-dates>`__ for a
@@ -435,7 +436,7 @@ class AsyncSubscriptions:
         self,
         body: CreateSubscriptionRequest | CreateSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateSubscriptionResponse:
         """Enrolls a customer in a subscription.
 
@@ -460,7 +461,7 @@ class AsyncSubscriptions:
         return unwrap(await self._with_raw_response.create_subscription(body, request_options=request_options))
 
     async def delete_subscription_action(
-        self, subscription_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteSubscriptionActionResponse:
         """Deletes a scheduled action for a subscription.
 
@@ -487,7 +488,7 @@ class AsyncSubscriptions:
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListSubscriptionEventsResponse:
         """Lists all `events <https://developer.squareup.com/docs/subscriptions-api/actions-events>`__ for a specific
         subscription.
@@ -518,7 +519,7 @@ class AsyncSubscriptions:
         subscription_id: str,
         body: PauseSubscriptionRequest | PauseSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PauseSubscriptionResponse:
         """Schedules a ``PAUSE`` action to pause an active subscription.
 
@@ -543,7 +544,7 @@ class AsyncSubscriptions:
         subscription_id: str,
         body: ResumeSubscriptionRequest | ResumeSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ResumeSubscriptionResponse:
         """Schedules a ``RESUME`` action to resume a paused or a deactivated subscription.
 
@@ -564,7 +565,11 @@ class AsyncSubscriptions:
         )
 
     async def retrieve_subscription(
-        self, subscription_id: str, *, include: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        subscription_id: str,
+        *,
+        include: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveSubscriptionResponse:
         """Retrieves a specific subscription.
 
@@ -590,7 +595,7 @@ class AsyncSubscriptions:
         self,
         body: SearchSubscriptionsRequest | SearchSubscriptionsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchSubscriptionsResponse:
         """Searches for subscriptions.
 
@@ -620,7 +625,7 @@ class AsyncSubscriptions:
         subscription_id: str,
         body: SwapPlanRequest | SwapPlanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SwapPlanResponse:
         """Schedules a ``SWAP_PLAN`` action to swap a subscription plan variation in an existing subscription. For more
         information, see `Swap Subscription Plan Variations
@@ -645,7 +650,7 @@ class AsyncSubscriptions:
         subscription_id: str,
         body: UpdateSubscriptionRequest | UpdateSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateSubscriptionResponse:
         """Updates a subscription by modifying or clearing ``subscription`` field values. To clear a field, set its
         value to ``null``.
@@ -1038,7 +1043,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         self,
         body: BulkSwapPlanRequest | BulkSwapPlanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkSwapPlanResponse, RawError]:
         """Schedules a plan variation change for all active subscriptions under a given plan variation. For more
         information, see `Swap Subscription Plan Variations
@@ -1064,7 +1069,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         )
 
     async def cancel_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelSubscriptionResponse, RawError]:
         """Schedules a ``CANCEL`` action to cancel an active subscription. This sets the ``canceled_date`` field to the
         end of the active billing period. After this date, the subscription status changes from ACTIVE to CANCELED.
@@ -1092,7 +1097,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         subscription_id: str,
         body: ChangeBillingAnchorDateRequest | ChangeBillingAnchorDateRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ChangeBillingAnchorDateResponse, RawError]:
         """Changes the `billing anchor date
         <https://developer.squareup.com/docs/subscriptions-api/subscription-billing#billing-dates>`__ for a
@@ -1123,7 +1128,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         self,
         body: CreateSubscriptionRequest | CreateSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateSubscriptionResponse, RawError]:
         """Enrolls a customer in a subscription.
 
@@ -1154,7 +1159,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         )
 
     async def delete_subscription_action(
-        self, subscription_id: str, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteSubscriptionActionResponse, RawError]:
         """Deletes a scheduled action for a subscription.
 
@@ -1183,7 +1188,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListSubscriptionEventsResponse, RawError]:
         """Lists all `events <https://developer.squareup.com/docs/subscriptions-api/actions-events>`__ for a specific
         subscription.
@@ -1216,7 +1221,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         subscription_id: str,
         body: PauseSubscriptionRequest | PauseSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PauseSubscriptionResponse, RawError]:
         """Schedules a ``PAUSE`` action to pause an active subscription.
 
@@ -1246,7 +1251,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         subscription_id: str,
         body: ResumeSubscriptionRequest | ResumeSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ResumeSubscriptionResponse, RawError]:
         """Schedules a ``RESUME`` action to resume a paused or a deactivated subscription.
 
@@ -1272,7 +1277,11 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         )
 
     async def retrieve_subscription(
-        self, subscription_id: str, *, include: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        subscription_id: str,
+        *,
+        include: str | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveSubscriptionResponse, RawError]:
         """Retrieves a specific subscription.
 
@@ -1300,7 +1309,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         self,
         body: SearchSubscriptionsRequest | SearchSubscriptionsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchSubscriptionsResponse, RawError]:
         """Searches for subscriptions.
 
@@ -1336,7 +1345,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         subscription_id: str,
         body: SwapPlanRequest | SwapPlanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SwapPlanResponse, RawError]:
         """Schedules a ``SWAP_PLAN`` action to swap a subscription plan variation in an existing subscription. For more
         information, see `Swap Subscription Plan Variations
@@ -1368,7 +1377,7 @@ class AsyncSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serve
         subscription_id: str,
         body: UpdateSubscriptionRequest | UpdateSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateSubscriptionResponse, RawError]:
         """Updates a subscription by modifying or clearing ``subscription`` field values. To clear a field, set its
         value to ``null``.

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -559,7 +560,7 @@ class AsyncLoyalty:
         account_id: str,
         body: AccumulateLoyaltyPointsRequest | AccumulateLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> AccumulateLoyaltyPointsResponse:
         """Adds points earned from a purchase to a `loyalty account <entity:LoyaltyAccount>`__.
 
@@ -598,7 +599,7 @@ class AsyncLoyalty:
         account_id: str,
         body: AdjustLoyaltyPointsRequest | AdjustLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> AdjustLoyaltyPointsResponse:
         """Adds points to or subtracts points from a buyer's account.
 
@@ -627,7 +628,7 @@ class AsyncLoyalty:
         program_id: str,
         body: CalculateLoyaltyPointsRequest | CalculateLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CalculateLoyaltyPointsResponse:
         """Calculates the number of points a buyer can earn from a purchase. Applications might call this endpoint to
         display the points to the buyer.
@@ -664,7 +665,7 @@ class AsyncLoyalty:
         )
 
     async def cancel_loyalty_promotion(
-        self, promotion_id: str, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, promotion_id: str, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelLoyaltyPromotionResponse:
         """Cancels a loyalty promotion. Use this endpoint to cancel an ``ACTIVE`` promotion earlier than the end date,
         cancel an ``ACTIVE`` promotion when an end date is not specified, or cancel a ``SCHEDULED`` promotion. Because
@@ -695,7 +696,7 @@ class AsyncLoyalty:
         self,
         body: CreateLoyaltyAccountRequest | CreateLoyaltyAccountRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateLoyaltyAccountResponse:
         """Creates a loyalty account. To create a loyalty account, you must provide the ``program_id`` and a ``mapping``
         with the ``phone_number`` of the buyer.
@@ -718,7 +719,7 @@ class AsyncLoyalty:
         program_id: str,
         body: CreateLoyaltyPromotionRequest | CreateLoyaltyPromotionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateLoyaltyPromotionResponse:
         """Creates a loyalty promotion for a `loyalty program <entity:LoyaltyProgram>`__. A loyalty promotion enables
         buyers to earn points in addition to those earned from the base loyalty program.
@@ -749,7 +750,7 @@ class AsyncLoyalty:
         self,
         body: CreateLoyaltyRewardRequest | CreateLoyaltyRewardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateLoyaltyRewardResponse:
         """Creates a loyalty reward. In the process, the endpoint does following:
 
@@ -773,7 +774,7 @@ class AsyncLoyalty:
         return unwrap(await self._with_raw_response.create_loyalty_reward(body, request_options=request_options))
 
     async def delete_loyalty_reward(
-        self, reward_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, reward_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteLoyaltyRewardResponse:
         """Deletes a loyalty reward by doing the following:
 
@@ -797,7 +798,7 @@ class AsyncLoyalty:
         return unwrap(await self._with_raw_response.delete_loyalty_reward(reward_id, request_options=request_options))
 
     async def list_loyalty_programs(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListLoyaltyProgramsResponse:
         """Returns a list of loyalty programs in the seller's account. Loyalty programs define how buyers can earn
         points and redeem points for rewards. Square sellers can have only one loyalty program, which is created and
@@ -825,7 +826,7 @@ class AsyncLoyalty:
         status: LoyaltyPromotionStatusOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListLoyaltyPromotionsResponse:
         """Lists the loyalty promotions associated with a `loyalty program <entity:LoyaltyProgram>`__. Results are
         sorted by the ``created_at`` date in descending order (newest to oldest).
@@ -861,7 +862,7 @@ class AsyncLoyalty:
         reward_id: str,
         body: RedeemLoyaltyRewardRequest | RedeemLoyaltyRewardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RedeemLoyaltyRewardResponse:
         """Redeems a loyalty reward.
 
@@ -890,7 +891,7 @@ class AsyncLoyalty:
         )
 
     async def retrieve_loyalty_account(
-        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLoyaltyAccountResponse:
         """Retrieves a loyalty account.
 
@@ -909,7 +910,7 @@ class AsyncLoyalty:
         )
 
     async def retrieve_loyalty_program(
-        self, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLoyaltyProgramResponse:
         """Retrieves the loyalty program in a seller's account, specified by the program ID or the keyword ``main``.
 
@@ -933,7 +934,7 @@ class AsyncLoyalty:
         )
 
     async def retrieve_loyalty_promotion(
-        self, promotion_id: str, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, promotion_id: str, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLoyaltyPromotionResponse:
         """Retrieves a loyalty promotion.
 
@@ -956,7 +957,7 @@ class AsyncLoyalty:
         )
 
     async def retrieve_loyalty_reward(
-        self, reward_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, reward_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLoyaltyRewardResponse:
         """Retrieves a loyalty reward.
 
@@ -976,7 +977,7 @@ class AsyncLoyalty:
         self,
         body: SearchLoyaltyAccountsRequest | SearchLoyaltyAccountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchLoyaltyAccountsResponse:
         """Searches for loyalty accounts in a loyalty program.
 
@@ -1002,7 +1003,7 @@ class AsyncLoyalty:
         self,
         body: SearchLoyaltyEventsRequest | SearchLoyaltyEventsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchLoyaltyEventsResponse:
         """Searches for loyalty events.
 
@@ -1029,7 +1030,7 @@ class AsyncLoyalty:
         self,
         body: SearchLoyaltyRewardsRequest | SearchLoyaltyRewardsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchLoyaltyRewardsResponse:
         """Searches for loyalty rewards. This endpoint accepts a request with no query filters and returns results for
         all loyalty accounts. If you include a ``query`` object, ``loyalty_account_id`` is required and ``status`` is
@@ -1650,7 +1651,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         account_id: str,
         body: AccumulateLoyaltyPointsRequest | AccumulateLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[AccumulateLoyaltyPointsResponse, RawError]:
         """Adds points earned from a purchase to a `loyalty account <entity:LoyaltyAccount>`__.
 
@@ -1694,7 +1695,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         account_id: str,
         body: AdjustLoyaltyPointsRequest | AdjustLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[AdjustLoyaltyPointsResponse, RawError]:
         """Adds points to or subtracts points from a buyer's account.
 
@@ -1728,7 +1729,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         program_id: str,
         body: CalculateLoyaltyPointsRequest | CalculateLoyaltyPointsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CalculateLoyaltyPointsResponse, RawError]:
         """Calculates the number of points a buyer can earn from a purchase. Applications might call this endpoint to
         display the points to the buyer.
@@ -1770,7 +1771,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def cancel_loyalty_promotion(
-        self, promotion_id: str, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, promotion_id: str, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelLoyaltyPromotionResponse, RawError]:
         """Cancels a loyalty promotion. Use this endpoint to cancel an ``ACTIVE`` promotion earlier than the end date,
         cancel an ``ACTIVE`` promotion when an end date is not specified, or cancel a ``SCHEDULED`` promotion. Because
@@ -1803,7 +1804,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: CreateLoyaltyAccountRequest | CreateLoyaltyAccountRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateLoyaltyAccountResponse, RawError]:
         """Creates a loyalty account. To create a loyalty account, you must provide the ``program_id`` and a ``mapping``
         with the ``phone_number`` of the buyer.
@@ -1832,7 +1833,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         program_id: str,
         body: CreateLoyaltyPromotionRequest | CreateLoyaltyPromotionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateLoyaltyPromotionResponse, RawError]:
         """Creates a loyalty promotion for a `loyalty program <entity:LoyaltyProgram>`__. A loyalty promotion enables
         buyers to earn points in addition to those earned from the base loyalty program.
@@ -1868,7 +1869,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: CreateLoyaltyRewardRequest | CreateLoyaltyRewardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateLoyaltyRewardResponse, RawError]:
         """Creates a loyalty reward. In the process, the endpoint does following:
 
@@ -1898,7 +1899,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def delete_loyalty_reward(
-        self, reward_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, reward_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteLoyaltyRewardResponse, RawError]:
         """Deletes a loyalty reward by doing the following:
 
@@ -1928,7 +1929,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def list_loyalty_programs(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListLoyaltyProgramsResponse, RawError]:
         """Returns a list of loyalty programs in the seller's account. Loyalty programs define how buyers can earn
         points and redeem points for rewards. Square sellers can have only one loyalty program, which is created and
@@ -1960,7 +1961,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         status: LoyaltyPromotionStatusOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListLoyaltyPromotionsResponse, RawError]:
         """Lists the loyalty promotions associated with a `loyalty program <entity:LoyaltyProgram>`__. Results are
         sorted by the ``created_at`` date in descending order (newest to oldest).
@@ -2002,7 +2003,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         reward_id: str,
         body: RedeemLoyaltyRewardRequest | RedeemLoyaltyRewardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RedeemLoyaltyRewardResponse, RawError]:
         """Redeems a loyalty reward.
 
@@ -2036,7 +2037,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def retrieve_loyalty_account(
-        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLoyaltyAccountResponse, RawError]:
         """Retrieves a loyalty account.
 
@@ -2058,7 +2059,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def retrieve_loyalty_program(
-        self, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLoyaltyProgramResponse, RawError]:
         """Retrieves the loyalty program in a seller's account, specified by the program ID or the keyword ``main``.
 
@@ -2085,7 +2086,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def retrieve_loyalty_promotion(
-        self, promotion_id: str, program_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, promotion_id: str, program_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLoyaltyPromotionResponse, RawError]:
         """Retrieves a loyalty promotion.
 
@@ -2109,7 +2110,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def retrieve_loyalty_reward(
-        self, reward_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, reward_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLoyaltyRewardResponse, RawError]:
         """Retrieves a loyalty reward.
 
@@ -2134,7 +2135,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchLoyaltyAccountsRequest | SearchLoyaltyAccountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchLoyaltyAccountsResponse, RawError]:
         """Searches for loyalty accounts in a loyalty program.
 
@@ -2166,7 +2167,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchLoyaltyEventsRequest | SearchLoyaltyEventsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchLoyaltyEventsResponse, RawError]:
         """Searches for loyalty events.
 
@@ -2199,7 +2200,7 @@ class AsyncLoyaltyWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchLoyaltyRewardsRequest | SearchLoyaltyRewardsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchLoyaltyRewardsResponse, RawError]:
         """Searches for loyalty rewards. This endpoint accepts a request with no query filters and returns results for
         all loyalty accounts. If you include a ``query`` object, ``loyalty_account_id`` is required and ``status`` is

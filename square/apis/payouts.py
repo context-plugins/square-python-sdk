@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -143,7 +144,7 @@ class AsyncPayouts:
         self._with_raw_response = AsyncPayoutsWithRawResponse(client, server, auth)
 
     async def get_payout(
-        self, payout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetPayoutResponse:
         """Retrieves details of a specific payout identified by a payout ID. To call this endpoint, set ``PAYOUTS_READ``
         for the OAuth scope.
@@ -167,7 +168,7 @@ class AsyncPayouts:
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPayoutEntriesResponse:
         """Retrieves a list of all payout entries for a specific payout. To call this endpoint, set ``PAYOUTS_READ`` for
         the OAuth scope.
@@ -207,7 +208,7 @@ class AsyncPayouts:
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPayoutsResponse:
         """Retrieves a list of all payouts for the default location. You can filter payouts by location ID, status, time
         range, and order them in ascending or descending order. To call this endpoint, set ``PAYOUTS_READ`` for the
@@ -382,7 +383,7 @@ class PayoutsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
 class AsyncPayoutsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_payout(
-        self, payout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetPayoutResponse, RawError]:
         """Retrieves details of a specific payout identified by a payout ID. To call this endpoint, set ``PAYOUTS_READ``
         for the OAuth scope.
@@ -411,7 +412,7 @@ class AsyncPayoutsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPayoutEntriesResponse, RawError]:
         """Retrieves a list of all payout entries for a specific payout. To call this endpoint, set ``PAYOUTS_READ`` for
         the OAuth scope.
@@ -457,7 +458,7 @@ class AsyncPayoutsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPayoutsResponse, RawError]:
         """Retrieves a list of all payouts for the default location. You can filter payouts by location ID, status, time
         range, and order them in ascending or descending order. To call this endpoint, set ``PAYOUTS_READ`` for the

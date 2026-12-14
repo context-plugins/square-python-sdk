@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -264,7 +265,7 @@ class AsyncOrders:
         self,
         body: BatchRetrieveOrdersRequest | BatchRetrieveOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveOrdersResponse:
         """Retrieves a set of `orders <entity:Order>`__ by their IDs.
 
@@ -287,7 +288,7 @@ class AsyncOrders:
         self,
         body: CalculateOrderRequest | CalculateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CalculateOrderResponse:
         """Enables applications to preview order pricing without creating an order.
 
@@ -305,7 +306,10 @@ class AsyncOrders:
         return unwrap(await self._with_raw_response.calculate_order(body, request_options=request_options))
 
     async def clone_order(
-        self, body: CloneOrderRequest | CloneOrderRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CloneOrderRequest | CloneOrderRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CloneOrderResponse:
         """Creates a new order, in the ``DRAFT`` state, by duplicating an existing order. The newly created order has
         only the core fields (such as line items, taxes, and discounts) copied from the original order.
@@ -324,7 +328,10 @@ class AsyncOrders:
         return unwrap(await self._with_raw_response.clone_order(body, request_options=request_options))
 
     async def create_order(
-        self, body: CreateOrderRequest | CreateOrderRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateOrderRequest | CreateOrderRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateOrderResponse:
         """Creates a new `order <entity:Order>`__ that can include information about products for purchase and settings
         to apply to the purchase.
@@ -352,7 +359,7 @@ class AsyncOrders:
         order_id: str,
         body: PayOrderRequest | PayOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PayOrderResponse:
         """Pay for an `order <entity:Order>`__ using one or more approved `payments <entity:Payment>`__ or settle an
         order with a total of ``0``.
@@ -384,7 +391,7 @@ class AsyncOrders:
         return unwrap(await self._with_raw_response.pay_order(order_id, body, request_options=request_options))
 
     async def retrieve_order(
-        self, order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveOrderResponse:
         """Retrieves an `Order <entity:Order>`__ by ID.
 
@@ -404,7 +411,7 @@ class AsyncOrders:
         self,
         body: SearchOrdersRequest | SearchOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchOrdersResponse:
         """Search all orders for one or more locations. Orders include all sales, returns, and exchanges regardless of
         how or when they entered the Square ecosystem (such as Point of Sale, Invoices, and Connect APIs).
@@ -440,7 +447,7 @@ class AsyncOrders:
         order_id: str,
         body: UpdateOrderRequest | UpdateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateOrderResponse:
         """Updates an open `order <entity:Order>`__ by adding, replacing, or deleting fields. Orders with a
         ``COMPLETED`` or ``CANCELED`` state cannot be updated.
@@ -745,7 +752,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         self,
         body: BatchRetrieveOrdersRequest | BatchRetrieveOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveOrdersResponse, RawError]:
         """Retrieves a set of `orders <entity:Order>`__ by their IDs.
 
@@ -774,7 +781,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         self,
         body: CalculateOrderRequest | CalculateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CalculateOrderResponse, RawError]:
         """Enables applications to preview order pricing without creating an order.
 
@@ -798,7 +805,10 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def clone_order(
-        self, body: CloneOrderRequest | CloneOrderRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CloneOrderRequest | CloneOrderRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CloneOrderResponse, RawError]:
         """Creates a new order, in the ``DRAFT`` state, by duplicating an existing order. The newly created order has
         only the core fields (such as line items, taxes, and discounts) copied from the original order.
@@ -823,7 +833,10 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def create_order(
-        self, body: CreateOrderRequest | CreateOrderRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateOrderRequest | CreateOrderRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateOrderResponse, RawError]:
         """Creates a new `order <entity:Order>`__ that can include information about products for purchase and settings
         to apply to the purchase.
@@ -857,7 +870,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         order_id: str,
         body: PayOrderRequest | PayOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PayOrderResponse, RawError]:
         """Pay for an `order <entity:Order>`__ using one or more approved `payments <entity:Payment>`__ or settle an
         order with a total of ``0``.
@@ -896,7 +909,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def retrieve_order(
-        self, order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveOrderResponse, RawError]:
         """Retrieves an `Order <entity:Order>`__ by ID.
 
@@ -921,7 +934,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         self,
         body: SearchOrdersRequest | SearchOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchOrdersResponse, RawError]:
         """Search all orders for one or more locations. Orders include all sales, returns, and exchanges regardless of
         how or when they entered the Square ecosystem (such as Point of Sale, Invoices, and Connect APIs).
@@ -963,7 +976,7 @@ class AsyncOrdersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         order_id: str,
         body: UpdateOrderRequest | UpdateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateOrderResponse, RawError]:
         """Updates an open `order <entity:Order>`__ by adding, replacing, or deleting fields. Orders with a
         ``COMPLETED`` or ``CANCELED`` state cannot be updated.

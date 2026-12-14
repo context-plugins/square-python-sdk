@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -133,7 +134,10 @@ class AsyncCards:
         self._with_raw_response = AsyncCardsWithRawResponse(client, server, auth)
 
     async def create_card(
-        self, body: CreateCardRequest | CreateCardRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateCardRequest | CreateCardRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCardResponse:
         """Adds a card on file to an existing merchant.
 
@@ -151,7 +155,7 @@ class AsyncCards:
         return unwrap(await self._with_raw_response.create_card(body, request_options=request_options))
 
     async def disable_card(
-        self, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DisableCardResponse:
         """Disables the card, preventing any further updates or charges. Disabling an already disabled card is allowed
         but has no effect.
@@ -176,7 +180,7 @@ class AsyncCards:
         include_disabled: bool | None = False,
         reference_id: str | None = None,
         sort_order: SortOrderOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCardsResponse:
         """Retrieves a list of cards owned by the account making the request. A max of 25 cards will be returned.
 
@@ -211,7 +215,7 @@ class AsyncCards:
         )
 
     async def retrieve_card(
-        self, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCardResponse:
         """Retrieves details for a specific Card.
 
@@ -350,7 +354,10 @@ class CardsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def create_card(
-        self, body: CreateCardRequest | CreateCardRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateCardRequest | CreateCardRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCardResponse, RawError]:
         """Adds a card on file to an existing merchant.
 
@@ -374,7 +381,7 @@ class AsyncCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def disable_card(
-        self, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DisableCardResponse, RawError]:
         """Disables the card, preventing any further updates or charges. Disabling an already disabled card is allowed
         but has no effect.
@@ -405,7 +412,7 @@ class AsyncCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         include_disabled: bool | None = False,
         reference_id: str | None = None,
         sort_order: SortOrderOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCardsResponse, RawError]:
         """Retrieves a list of cards owned by the account making the request. A max of 25 cards will be returned.
 
@@ -442,7 +449,7 @@ class AsyncCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def retrieve_card(
-        self, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCardResponse, RawError]:
         """Retrieves details for a specific Card.
 

@@ -7,6 +7,7 @@ from ..core import (
     ApiResult,
     AsyncFileInput,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     FileInput,
     RawClient,
     RawError,
@@ -522,7 +523,7 @@ class AsyncCatalog:
         self,
         body: BatchDeleteCatalogObjectsRequest | BatchDeleteCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchDeleteCatalogObjectsResponse:
         """Deletes a set of `CatalogItem <entity:CatalogItem>`__s based on the provided list of target IDs and returns a
         set of successfully deleted IDs in the response. Deletion is a cascading event such that all children of the
@@ -553,7 +554,7 @@ class AsyncCatalog:
         self,
         body: BatchRetrieveCatalogObjectsRequest | BatchRetrieveCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveCatalogObjectsResponse:
         """Returns a set of objects based on the provided ID. Each `CatalogItem <entity:CatalogItem>`__ returned in the
         set includes all of its child information including: all of its `CatalogItemVariation
@@ -579,7 +580,7 @@ class AsyncCatalog:
         self,
         body: BatchUpsertCatalogObjectsRequest | BatchUpsertCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchUpsertCatalogObjectsResponse:
         """Creates or updates up to 10,000 target objects based on the provided list of objects. The target objects are
         grouped into batches and each batch is inserted/updated in an all-or-nothing manner. If an object within a batch
@@ -611,7 +612,7 @@ class AsyncCatalog:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.batch_upsert_catalog_objects(body, request_options=request_options))
 
-    async def catalog_info(self, *, request_options: RequestOptionsOrDict | None = None) -> CatalogInfoResponse:
+    async def catalog_info(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> CatalogInfoResponse:
         """Retrieves information about the Square Catalog API, such as batch size limits that can be used by the
         ``BatchUpsertCatalogObjects`` endpoint.
 
@@ -631,7 +632,7 @@ class AsyncCatalog:
         *,
         request: CreateCatalogImageRequest | CreateCatalogImageRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCatalogImageResponse:
         """Uploads an image file to be represented by a `CatalogImage <entity:CatalogImage>`__ object that can be linked
         to an existing `CatalogObject <entity:CatalogObject>`__ instance. The resulting ``CatalogImage`` is unattached
@@ -658,7 +659,7 @@ class AsyncCatalog:
         )
 
     async def delete_catalog_object(
-        self, object_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCatalogObjectResponse:
         """Deletes a single `CatalogObject <entity:CatalogObject>`__ based on the provided ID and returns the set of
         successfully deleted IDs in the response. Deletion is a cascading event such that all children of the targeted
@@ -689,7 +690,7 @@ class AsyncCatalog:
         cursor: str | None = None,
         types: str | None = None,
         catalog_version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCatalogResponse:
         """Returns a list of all `CatalogObject <entity:CatalogObject>`__s of the specified types in the catalog.
 
@@ -741,7 +742,7 @@ class AsyncCatalog:
         include_related_objects: bool | None = False,
         catalog_version: int | None = None,
         include_category_path_to_root: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveCatalogObjectResponse:
         """Returns a single `CatalogItem <entity:CatalogItem>`__ as a `CatalogObject <entity:CatalogObject>`__ based on
         the provided ID. The returned object includes all of the relevant `CatalogItem <entity:CatalogItem>`__
@@ -792,7 +793,7 @@ class AsyncCatalog:
         self,
         body: SearchCatalogItemsRequest | SearchCatalogItemsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchCatalogItemsResponse:
         """Searches for catalog items or item variations by matching supported search attribute values, including custom
         attribute values, against one or more of the specified query filters.
@@ -825,7 +826,7 @@ class AsyncCatalog:
         self,
         body: SearchCatalogObjectsRequest | SearchCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchCatalogObjectsResponse:
         """Searches for `CatalogObject <entity:CatalogObject>`__ of any type by matching supported search attribute
         values, excluding custom attribute values on items or item variations, against one or more of the specified
@@ -866,7 +867,7 @@ class AsyncCatalog:
         *,
         request: UpdateCatalogImageRequest | UpdateCatalogImageRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateCatalogImageResponse:
         """Uploads a new image file to replace the existing one in the specified `CatalogImage <entity:CatalogImage>`__
         object.
@@ -896,7 +897,7 @@ class AsyncCatalog:
         self,
         body: UpdateItemModifierListsRequest | UpdateItemModifierListsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateItemModifierListsResponse:
         """Updates the `CatalogModifierList <entity:CatalogModifierList>`__ objects that apply to the targeted
         `CatalogItem <entity:CatalogItem>`__ without having to perform an upsert on the entire item.
@@ -918,7 +919,7 @@ class AsyncCatalog:
         self,
         body: UpdateItemTaxesRequest | UpdateItemTaxesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateItemTaxesResponse:
         """Updates the `CatalogTax <entity:CatalogTax>`__ objects that apply to the targeted `CatalogItem
         <entity:CatalogItem>`__ without having to perform an upsert on the entire item.
@@ -940,7 +941,7 @@ class AsyncCatalog:
         self,
         body: UpsertCatalogObjectRequest | UpsertCatalogObjectRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertCatalogObjectResponse:
         """Creates a new or updates the specified `CatalogObject <entity:CatalogObject>`__.
 
@@ -1500,7 +1501,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BatchDeleteCatalogObjectsRequest | BatchDeleteCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchDeleteCatalogObjectsResponse, RawError]:
         """Deletes a set of `CatalogItem <entity:CatalogItem>`__s based on the provided list of target IDs and returns a
         set of successfully deleted IDs in the response. Deletion is a cascading event such that all children of the
@@ -1537,7 +1538,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BatchRetrieveCatalogObjectsRequest | BatchRetrieveCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveCatalogObjectsResponse, RawError]:
         """Returns a set of objects based on the provided ID. Each `CatalogItem <entity:CatalogItem>`__ returned in the
         set includes all of its child information including: all of its `CatalogItemVariation
@@ -1567,7 +1568,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BatchUpsertCatalogObjectsRequest | BatchUpsertCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchUpsertCatalogObjectsResponse, RawError]:
         """Creates or updates up to 10,000 target objects based on the provided list of objects. The target objects are
         grouped into batches and each batch is inserted/updated in an all-or-nothing manner. If an object within a batch
@@ -1606,7 +1607,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def catalog_info(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CatalogInfoResponse, RawError]:
         """Retrieves information about the Square Catalog API, such as batch size limits that can be used by the
         ``BatchUpsertCatalogObjects`` endpoint.
@@ -1631,7 +1632,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         request: CreateCatalogImageRequest | CreateCatalogImageRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCatalogImageResponse, RawError]:
         """Uploads an image file to be represented by a `CatalogImage <entity:CatalogImage>`__ object that can be linked
         to an existing `CatalogObject <entity:CatalogObject>`__ instance. The resulting ``CatalogImage`` is unattached
@@ -1663,7 +1664,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def delete_catalog_object(
-        self, object_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCatalogObjectResponse, RawError]:
         """Deletes a single `CatalogObject <entity:CatalogObject>`__ based on the provided ID and returns the set of
         successfully deleted IDs in the response. Deletion is a cascading event such that all children of the targeted
@@ -1700,7 +1701,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         cursor: str | None = None,
         types: str | None = None,
         catalog_version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCatalogResponse, RawError]:
         """Returns a list of all `CatalogObject <entity:CatalogObject>`__s of the specified types in the catalog.
 
@@ -1757,7 +1758,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         include_related_objects: bool | None = False,
         catalog_version: int | None = None,
         include_category_path_to_root: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveCatalogObjectResponse, RawError]:
         """Returns a single `CatalogItem <entity:CatalogItem>`__ as a `CatalogObject <entity:CatalogObject>`__ based on
         the provided ID. The returned object includes all of the relevant `CatalogItem <entity:CatalogItem>`__
@@ -1810,7 +1811,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchCatalogItemsRequest | SearchCatalogItemsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchCatalogItemsResponse, RawError]:
         """Searches for catalog items or item variations by matching supported search attribute values, including custom
         attribute values, against one or more of the specified query filters.
@@ -1849,7 +1850,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchCatalogObjectsRequest | SearchCatalogObjectsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchCatalogObjectsResponse, RawError]:
         """Searches for `CatalogObject <entity:CatalogObject>`__ of any type by matching supported search attribute
         values, excluding custom attribute values on items or item variations, against one or more of the specified
@@ -1896,7 +1897,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         request: UpdateCatalogImageRequest | UpdateCatalogImageRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateCatalogImageResponse, RawError]:
         """Uploads a new image file to replace the existing one in the specified `CatalogImage <entity:CatalogImage>`__
         object.
@@ -1932,7 +1933,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: UpdateItemModifierListsRequest | UpdateItemModifierListsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateItemModifierListsResponse, RawError]:
         """Updates the `CatalogModifierList <entity:CatalogModifierList>`__ objects that apply to the targeted
         `CatalogItem <entity:CatalogItem>`__ without having to perform an upsert on the entire item.
@@ -1960,7 +1961,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: UpdateItemTaxesRequest | UpdateItemTaxesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateItemTaxesResponse, RawError]:
         """Updates the `CatalogTax <entity:CatalogTax>`__ objects that apply to the targeted `CatalogItem
         <entity:CatalogItem>`__ without having to perform an upsert on the entire item.
@@ -1988,7 +1989,7 @@ class AsyncCatalogWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: UpsertCatalogObjectRequest | UpsertCatalogObjectRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertCatalogObjectResponse, RawError]:
         """Creates a new or updates the specified `CatalogObject <entity:CatalogObject>`__.
 

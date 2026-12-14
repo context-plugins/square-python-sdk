@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -426,7 +427,7 @@ class AsyncCustomerCustomAttributes:
         self,
         body: BulkUpsertCustomerCustomAttributesRequest | BulkUpsertCustomerCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpsertCustomerCustomAttributesResponse:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for customer profiles as a bulk operation.
 
@@ -462,7 +463,7 @@ class AsyncCustomerCustomAttributes:
         self,
         body: CreateCustomerCustomAttributeDefinitionRequest | CreateCustomerCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCustomerCustomAttributeDefinitionResponse:
         """Creates a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with customer profiles.
@@ -493,7 +494,7 @@ class AsyncCustomerCustomAttributes:
         )
 
     async def delete_customer_custom_attribute(
-        self, customer_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCustomerCustomAttributeResponse:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -521,7 +522,7 @@ class AsyncCustomerCustomAttributes:
         )
 
     async def delete_customer_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCustomerCustomAttributeDefinitionResponse:
         """Deletes a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -552,7 +553,7 @@ class AsyncCustomerCustomAttributes:
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerCustomAttributeDefinitionsResponse:
         """Lists the customer-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account.
@@ -591,7 +592,7 @@ class AsyncCustomerCustomAttributes:
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerCustomAttributesResponse:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -640,7 +641,7 @@ class AsyncCustomerCustomAttributes:
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveCustomerCustomAttributeResponse:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -679,7 +680,7 @@ class AsyncCustomerCustomAttributes:
         )
 
     async def retrieve_customer_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCustomerCustomAttributeDefinitionResponse:
         """Retrieves a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -714,7 +715,7 @@ class AsyncCustomerCustomAttributes:
         key: str,
         body: UpdateCustomerCustomAttributeDefinitionRequest | UpdateCustomerCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateCustomerCustomAttributeDefinitionResponse:
         """Updates a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account.
@@ -749,7 +750,7 @@ class AsyncCustomerCustomAttributes:
         key: str,
         body: UpsertCustomerCustomAttributeRequest | UpsertCustomerCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertCustomerCustomAttributeResponse:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a customer profile.
 
@@ -1058,7 +1059,8 @@ class CustomerCustomAttributesWithRawResponse(SecuredRawResponse[RawClient, Serv
             url_template=self._server.default("/v2/customers/{customer_id}/custom-attributes/{key}"),
             path_params=[param[str]("customer_id", customer_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=json_decoder[RetrieveCustomerCustomAttributeResponse],
@@ -1187,7 +1189,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: BulkUpsertCustomerCustomAttributesRequest | BulkUpsertCustomerCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpsertCustomerCustomAttributesResponse, RawError]:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for customer profiles as a bulk operation.
 
@@ -1229,7 +1231,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: CreateCustomerCustomAttributeDefinitionRequest | CreateCustomerCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCustomerCustomAttributeDefinitionResponse, RawError]:
         """Creates a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with customer profiles.
@@ -1264,7 +1266,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_customer_custom_attribute(
-        self, customer_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCustomerCustomAttributeResponse, RawError]:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -1294,7 +1296,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_customer_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCustomerCustomAttributeDefinitionResponse, RawError]:
         """Deletes a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -1327,7 +1329,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerCustomAttributeDefinitionsResponse, RawError]:
         """Lists the customer-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account.
@@ -1367,7 +1369,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerCustomAttributesResponse, RawError]:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -1418,7 +1420,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveCustomerCustomAttributeResponse, RawError]:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -1452,7 +1454,8 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default("/v2/customers/{customer_id}/custom-attributes/{key}"),
             path_params=[param[str]("customer_id", customer_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=async_json_decoder[RetrieveCustomerCustomAttributeResponse],
@@ -1461,7 +1464,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def retrieve_customer_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCustomerCustomAttributeDefinitionResponse, RawError]:
         """Retrieves a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -1498,7 +1501,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpdateCustomerCustomAttributeDefinitionRequest | UpdateCustomerCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateCustomerCustomAttributeDefinitionResponse, RawError]:
         """Updates a customer-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account.
@@ -1538,7 +1541,7 @@ class AsyncCustomerCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpsertCustomerCustomAttributeRequest | UpsertCustomerCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertCustomerCustomAttributeResponse, RawError]:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a customer profile.
 

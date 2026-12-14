@@ -3,7 +3,7 @@ from .accept_dispute_response import AcceptDisputeResponse, AcceptDisputeRespons
 from .accepted_payment_methods import AcceptedPaymentMethods, AcceptedPaymentMethodsDict
 from .accumulate_loyalty_points_request import AccumulateLoyaltyPointsRequest, AccumulateLoyaltyPointsRequestDict
 from .accumulate_loyalty_points_response import AccumulateLoyaltyPointsResponse, AccumulateLoyaltyPointsResponseDict
-from .achdetails import Achdetails, AchdetailsDict
+from .ach_details import AchDetails, AchDetailsDict
 from .add_group_to_customer_response import AddGroupToCustomerResponse, AddGroupToCustomerResponseDict
 from .additional_recipient import AdditionalRecipient, AdditionalRecipientDict
 from .address import Address, AddressDict
@@ -1721,8 +1721,8 @@ from .retrieve_customer_segment_response import RetrieveCustomerSegmentResponse,
 from .retrieve_dispute_evidence_response import RetrieveDisputeEvidenceResponse, RetrieveDisputeEvidenceResponseDict
 from .retrieve_dispute_response import RetrieveDisputeResponse, RetrieveDisputeResponseDict
 from .retrieve_employee_response import RetrieveEmployeeResponse, RetrieveEmployeeResponseDict
-from .retrieve_gift_card_from_ganrequest import RetrieveGiftCardFromGanrequest, RetrieveGiftCardFromGanrequestDict
-from .retrieve_gift_card_from_ganresponse import RetrieveGiftCardFromGanresponse, RetrieveGiftCardFromGanresponseDict
+from .retrieve_gift_card_from_gan_request import RetrieveGiftCardFromGanRequest, RetrieveGiftCardFromGanRequestDict
+from .retrieve_gift_card_from_gan_response import RetrieveGiftCardFromGanResponse, RetrieveGiftCardFromGanResponseDict
 from .retrieve_gift_card_from_nonce_request import (
     RetrieveGiftCardFromNonceRequest,
     RetrieveGiftCardFromNonceRequestDict,
@@ -2211,8 +2211,8 @@ __all__ = [
     "AccumulateLoyaltyPointsRequestDict",
     "AccumulateLoyaltyPointsResponse",
     "AccumulateLoyaltyPointsResponseDict",
-    "Achdetails",
-    "AchdetailsDict",
+    "AchDetails",
+    "AchDetailsDict",
     "AddGroupToCustomerResponse",
     "AddGroupToCustomerResponseDict",
     "AdditionalRecipient",
@@ -4093,10 +4093,10 @@ __all__ = [
     "RetrieveDisputeResponseDict",
     "RetrieveEmployeeResponse",
     "RetrieveEmployeeResponseDict",
-    "RetrieveGiftCardFromGanrequest",
-    "RetrieveGiftCardFromGanrequestDict",
-    "RetrieveGiftCardFromGanresponse",
-    "RetrieveGiftCardFromGanresponseDict",
+    "RetrieveGiftCardFromGanRequest",
+    "RetrieveGiftCardFromGanRequestDict",
+    "RetrieveGiftCardFromGanResponse",
+    "RetrieveGiftCardFromGanResponseDict",
     "RetrieveGiftCardFromNonceRequest",
     "RetrieveGiftCardFromNonceRequestDict",
     "RetrieveGiftCardFromNonceResponse",

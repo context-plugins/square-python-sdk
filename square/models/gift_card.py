@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .enums.gift_card_gansource import GiftCardGansourceOrStr
+from .enums.gift_card_gan_source import GiftCardGanSourceOrStr
 from .enums.gift_card_status import GiftCardStatusOrStr
 from .enums.gift_card_type import GiftCardTypeOrStr
 from .money import Money, MoneyDict
@@ -19,7 +19,7 @@ class GiftCard(SdkBaseModel):
     type_: GiftCardTypeOrStr = Field(alias="type")
     """Indicates the gift card type."""
 
-    gan_source: Optional[GiftCardGansourceOrStr] = UNSET
+    gan_source: Optional[GiftCardGanSourceOrStr] = UNSET
     """Indicates the source that generated the gift card account number (GAN)."""
 
     state: Optional[GiftCardStatusOrStr] = UNSET
@@ -47,7 +47,7 @@ class GiftCard(SdkBaseModel):
 class GiftCardDict(TypedDict):
     id: NotRequired[str]
     type_: GiftCardTypeOrStr
-    gan_source: NotRequired[GiftCardGansourceOrStr]
+    gan_source: NotRequired[GiftCardGanSourceOrStr]
     state: NotRequired[GiftCardStatusOrStr]
     balance_money: NotRequired[MoneyDict]
     gan: NotRequired[str | None]

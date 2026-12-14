@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -333,7 +334,7 @@ class AsyncTeam:
         self,
         body: BulkCreateTeamMembersRequest | BulkCreateTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkCreateTeamMembersResponse:
         """Creates multiple ``TeamMember`` objects. The created ``TeamMember`` objects are returned on successful
         creates. This process is non-transactional and processes as much of the request as possible. If one of the
@@ -360,7 +361,7 @@ class AsyncTeam:
         self,
         body: BulkUpdateTeamMembersRequest | BulkUpdateTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpdateTeamMembersResponse:
         """Updates multiple ``TeamMember`` objects. The updated ``TeamMember`` objects are returned on successful
         updates. This process is non-transactional and processes as much of the request as possible. If one of the
@@ -382,7 +383,7 @@ class AsyncTeam:
         return unwrap(await self._with_raw_response.bulk_update_team_members(body, request_options=request_options))
 
     async def create_job(
-        self, body: CreateJobRequest | CreateJobRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: CreateJobRequest | CreateJobRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CreateJobResponse:
         """Creates a job in a seller account. A job defines a title and tip eligibility. Note that compensation is
         defined in a `job assignment <entity:JobAssignment>`__ in a team member's wage setting.
@@ -404,7 +405,7 @@ class AsyncTeam:
         self,
         body: CreateTeamMemberRequest | CreateTeamMemberRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTeamMemberResponse:
         """Creates a single ``TeamMember`` object. The ``TeamMember`` object is returned on successful creates. You must
         provide the following values in your request to this endpoint:
@@ -428,7 +429,7 @@ class AsyncTeam:
         return unwrap(await self._with_raw_response.create_team_member(body, request_options=request_options))
 
     async def list_jobs(
-        self, *, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, cursor: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListJobsResponse:
         """Lists jobs in a seller account. Results are sorted by title in ascending order.
 
@@ -447,7 +448,7 @@ class AsyncTeam:
         return unwrap(await self._with_raw_response.list_jobs(cursor=cursor, request_options=request_options))
 
     async def retrieve_job(
-        self, job_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveJobResponse:
         """Retrieves a specified job.
 
@@ -464,7 +465,7 @@ class AsyncTeam:
         return unwrap(await self._with_raw_response.retrieve_job(job_id, request_options=request_options))
 
     async def retrieve_team_member(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTeamMemberResponse:
         """Retrieves a ``TeamMember`` object for the given ``TeamMember.id``. Learn about `Troubleshooting the Team API
         <https://developer.squareup.com/docs/team/troubleshooting#retrieve-a-team-member>`__.
@@ -484,7 +485,7 @@ class AsyncTeam:
         )
 
     async def retrieve_wage_setting(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveWageSettingResponse:
         """Retrieves a ``WageSetting`` object for a team member specified by ``TeamMember.id``. For more information,
         see `Troubleshooting the Team API
@@ -512,7 +513,7 @@ class AsyncTeam:
         self,
         body: SearchTeamMembersRequest | SearchTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTeamMembersResponse:
         """Returns a paginated list of ``TeamMember`` objects for a business. The list can be filtered by location IDs,
         ``ACTIVE`` or ``INACTIVE`` status, or whether the team member is the Square account owner.
@@ -535,7 +536,7 @@ class AsyncTeam:
         job_id: str,
         body: UpdateJobRequest | UpdateJobRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateJobResponse:
         """Updates the title or tip eligibility of a job. Changes to the title propagate to all ``JobAssignment``,
         ``Shift``, and ``TeamMemberWage`` objects that reference the job ID. Changes to tip eligibility propagate to all
@@ -560,7 +561,7 @@ class AsyncTeam:
         team_member_id: str,
         body: UpdateTeamMemberRequest | UpdateTeamMemberRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateTeamMemberResponse:
         """Updates a single ``TeamMember`` object. The ``TeamMember`` object is returned on successful updates. Learn
         about `Troubleshooting the Team API
@@ -587,7 +588,7 @@ class AsyncTeam:
         team_member_id: str,
         body: UpdateWageSettingRequest | UpdateWageSettingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateWageSettingResponse:
         """Creates or updates a ``WageSetting`` object. The object is created if a ``WageSetting`` with the specified
         ``team_member_id`` doesn't exist. Otherwise, it fully replaces the ``WageSetting`` object for the team member.
@@ -972,7 +973,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         body: BulkCreateTeamMembersRequest | BulkCreateTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkCreateTeamMembersResponse, RawError]:
         """Creates multiple ``TeamMember`` objects. The created ``TeamMember`` objects are returned on successful
         creates. This process is non-transactional and processes as much of the request as possible. If one of the
@@ -1005,7 +1006,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         body: BulkUpdateTeamMembersRequest | BulkUpdateTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpdateTeamMembersResponse, RawError]:
         """Updates multiple ``TeamMember`` objects. The updated ``TeamMember`` objects are returned on successful
         updates. This process is non-transactional and processes as much of the request as possible. If one of the
@@ -1033,7 +1034,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def create_job(
-        self, body: CreateJobRequest | CreateJobRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self, body: CreateJobRequest | CreateJobRequestDict, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CreateJobResponse, RawError]:
         """Creates a job in a seller account. A job defines a title and tip eligibility. Note that compensation is
         defined in a `job assignment <entity:JobAssignment>`__ in a team member's wage setting.
@@ -1061,7 +1062,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         body: CreateTeamMemberRequest | CreateTeamMemberRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTeamMemberResponse, RawError]:
         """Creates a single ``TeamMember`` object. The ``TeamMember`` object is returned on successful creates. You must
         provide the following values in your request to this endpoint:
@@ -1091,7 +1092,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def list_jobs(
-        self, *, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, cursor: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListJobsResponse, RawError]:
         """Lists jobs in a seller account. Results are sorted by title in ascending order.
 
@@ -1115,7 +1116,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def retrieve_job(
-        self, job_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, job_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveJobResponse, RawError]:
         """Retrieves a specified job.
 
@@ -1137,7 +1138,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def retrieve_team_member(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTeamMemberResponse, RawError]:
         """Retrieves a ``TeamMember`` object for the given ``TeamMember.id``. Learn about `Troubleshooting the Team API
         <https://developer.squareup.com/docs/team/troubleshooting#retrieve-a-team-member>`__.
@@ -1160,7 +1161,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         )
 
     async def retrieve_wage_setting(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveWageSettingResponse, RawError]:
         """Retrieves a ``WageSetting`` object for a team member specified by ``TeamMember.id``. For more information,
         see `Troubleshooting the Team API
@@ -1191,7 +1192,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         body: SearchTeamMembersRequest | SearchTeamMembersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTeamMembersResponse, RawError]:
         """Returns a paginated list of ``TeamMember`` objects for a business. The list can be filtered by location IDs,
         ``ACTIVE`` or ``INACTIVE`` status, or whether the team member is the Square account owner.
@@ -1220,7 +1221,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         job_id: str,
         body: UpdateJobRequest | UpdateJobRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateJobResponse, RawError]:
         """Updates the title or tip eligibility of a job. Changes to the title propagate to all ``JobAssignment``,
         ``Shift``, and ``TeamMemberWage`` objects that reference the job ID. Changes to tip eligibility propagate to all
@@ -1252,7 +1253,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         team_member_id: str,
         body: UpdateTeamMemberRequest | UpdateTeamMemberRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateTeamMemberResponse, RawError]:
         """Updates a single ``TeamMember`` object. The ``TeamMember`` object is returned on successful updates. Learn
         about `Troubleshooting the Team API
@@ -1284,7 +1285,7 @@ class AsyncTeamWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         team_member_id: str,
         body: UpdateWageSettingRequest | UpdateWageSettingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateWageSettingResponse, RawError]:
         """Creates or updates a ``WageSetting`` object. The object is created if a ``WageSetting`` with the specified
         ``team_member_id`` doesn't exist. Otherwise, it fully replaces the ``WageSetting`` object for the team member.

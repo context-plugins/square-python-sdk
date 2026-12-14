@@ -7,7 +7,7 @@ from .error import Error, ErrorDict
 from .gift_card import GiftCard, GiftCardDict
 
 
-class RetrieveGiftCardFromGanresponse(SdkBaseModel):
+class RetrieveGiftCardFromGanResponse(SdkBaseModel):
     """A response that contains a ``GiftCard``. This response might contain a set of ``Error`` objects if the request
     resulted in errors."""
 
@@ -18,6 +18,6 @@ class RetrieveGiftCardFromGanresponse(SdkBaseModel):
     """Represents a Square gift card."""
 
 
-class RetrieveGiftCardFromGanresponseDict(TypedDict):
+class RetrieveGiftCardFromGanResponseDict(TypedDict):
     errors: NotRequired[list[ErrorDict]]
     gift_card: NotRequired[GiftCardDict]

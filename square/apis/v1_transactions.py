@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -122,7 +123,7 @@ class AsyncV1Transactions:
         order: SortOrderOrStr | None = None,
         limit: int | None = None,
         batch_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[V1Order]:
         """Provides summary information for a merchant's online store orders.
 
@@ -147,7 +148,7 @@ class AsyncV1Transactions:
         )
 
     async def v1_retrieve_order(
-        self, location_id: str, order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> V1Order:
         """Provides comprehensive information for a single online store order, including the order's history.
 
@@ -173,7 +174,7 @@ class AsyncV1Transactions:
         order_id: str,
         body: V1UpdateOrderRequest | V1UpdateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> V1Order:
         """Updates the details of an online store order. Every update you perform on an order corresponds to one of
         three actions:
@@ -306,7 +307,7 @@ class AsyncV1TransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         order: SortOrderOrStr | None = None,
         limit: int | None = None,
         batch_token: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[V1Order], RawError]:
         """Provides summary information for a merchant's online store orders.
 
@@ -337,7 +338,7 @@ class AsyncV1TransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def v1_retrieve_order(
-        self, location_id: str, order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[V1Order, RawError]:
         """Provides comprehensive information for a single online store order, including the order's history.
 
@@ -366,7 +367,7 @@ class AsyncV1TransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         order_id: str,
         body: V1UpdateOrderRequest | V1UpdateOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[V1Order, RawError]:
         """Updates the details of an online store order. Every update you perform on an order corresponds to one of
         three actions:

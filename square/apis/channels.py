@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -119,7 +120,7 @@ class AsyncChannels:
         self,
         body: BulkRetrieveChannelsRequest | BulkRetrieveChannelsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkRetrieveChannelsResponse:
         """Send a ``POST`` request.
 
@@ -144,7 +145,7 @@ class AsyncChannels:
         status: ChannelStatusOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListChannelsResponse:
         """Send a ``GET`` request.
 
@@ -175,7 +176,7 @@ class AsyncChannels:
         )
 
     async def retrieve_channel(
-        self, channel_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, channel_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveChannelResponse:
         """Send a ``GET`` request.
 
@@ -292,7 +293,7 @@ class AsyncChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: BulkRetrieveChannelsRequest | BulkRetrieveChannelsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkRetrieveChannelsResponse, RawError]:
         """Send a ``POST`` request.
 
@@ -323,7 +324,7 @@ class AsyncChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         status: ChannelStatusOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListChannelsResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -356,7 +357,7 @@ class AsyncChannelsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_channel(
-        self, channel_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, channel_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveChannelResponse, RawError]:
         """Send a ``GET`` request.
 

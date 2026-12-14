@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -158,7 +159,7 @@ class AsyncBankAccounts:
         self,
         body: CreateBankAccountRequest | CreateBankAccountRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateBankAccountResponse:
         """Store a bank account on file for a square account
 
@@ -176,7 +177,7 @@ class AsyncBankAccounts:
         return unwrap(await self._with_raw_response.create_bank_account(body, request_options=request_options))
 
     async def disable_bank_account(
-        self, bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DisableBankAccountResponse:
         """Disable a bank account.
 
@@ -195,7 +196,7 @@ class AsyncBankAccounts:
         )
 
     async def get_bank_account(
-        self, bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetBankAccountResponse:
         """Retrieve details of a `BankAccount <entity:BankAccount>`__ bank account linked to a Square account.
 
@@ -212,7 +213,7 @@ class AsyncBankAccounts:
         return unwrap(await self._with_raw_response.get_bank_account(bank_account_id, request_options=request_options))
 
     async def get_bank_account_by_v1_id(
-        self, v1_bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, v1_bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetBankAccountByV1IdResponse:
         """Returns details of a `BankAccount <entity:BankAccount>`__ identified by V1 bank account ID.
 
@@ -239,7 +240,7 @@ class AsyncBankAccounts:
         limit: int | None = None,
         location_id: str | None = None,
         customer_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBankAccountsResponse:
         """Returns a list of `BankAccount <entity:BankAccount>`__ objects linked to a Square account.
 
@@ -420,7 +421,7 @@ class AsyncBankAccountsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         self,
         body: CreateBankAccountRequest | CreateBankAccountRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateBankAccountResponse, RawError]:
         """Store a bank account on file for a square account
 
@@ -444,7 +445,7 @@ class AsyncBankAccountsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def disable_bank_account(
-        self, bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DisableBankAccountResponse, RawError]:
         """Disable a bank account.
 
@@ -467,7 +468,7 @@ class AsyncBankAccountsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def get_bank_account(
-        self, bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetBankAccountResponse, RawError]:
         """Retrieve details of a `BankAccount <entity:BankAccount>`__ bank account linked to a Square account.
 
@@ -489,7 +490,7 @@ class AsyncBankAccountsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def get_bank_account_by_v1_id(
-        self, v1_bank_account_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, v1_bank_account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetBankAccountByV1IdResponse, RawError]:
         """Returns details of a `BankAccount <entity:BankAccount>`__ identified by V1 bank account ID.
 
@@ -519,7 +520,7 @@ class AsyncBankAccountsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         limit: int | None = None,
         location_id: str | None = None,
         customer_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBankAccountsResponse, RawError]:
         """Returns a list of `BankAccount <entity:BankAccount>`__ objects linked to a Square account.
 

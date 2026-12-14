@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -74,7 +75,7 @@ class AsyncApplePay:
         self,
         body: RegisterDomainRequest | RegisterDomainRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RegisterDomainResponse:
         """Activates a domain for use with Apple Pay on the Web and Square. A validation is performed on this domain by
         Apple to ensure that it is properly set up as an Apple Pay enabled domain.
@@ -158,7 +159,7 @@ class AsyncApplePayWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: RegisterDomainRequest | RegisterDomainRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RegisterDomainResponse, RawError]:
         """Activates a domain for use with Apple Pay on the Web and Square. A validation is performed on this domain by
         Apple to ensure that it is properly set up as an Apple Pay enabled domain.

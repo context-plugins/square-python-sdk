@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -269,7 +270,7 @@ class AsyncCheckoutApi:
         location_id: str,
         body: CreateCheckoutRequest | CreateCheckoutRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCheckoutResponse:
         """Links a ``checkoutId`` to a ``checkout_page_url`` that customers are directed to in order to provide their
         payment information using a payment processing workflow hosted on connect.squareup.com.
@@ -295,7 +296,7 @@ class AsyncCheckoutApi:
         self,
         body: CreatePaymentLinkRequest | CreatePaymentLinkRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreatePaymentLinkResponse:
         """Creates a Square-hosted checkout page. Applications can share the resulting payment link with their buyer to
         pay for goods and services.
@@ -314,7 +315,7 @@ class AsyncCheckoutApi:
         return unwrap(await self._with_raw_response.create_payment_link(body, request_options=request_options))
 
     async def delete_payment_link(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeletePaymentLinkResponse:
         """Deletes a payment link.
 
@@ -335,7 +336,7 @@ class AsyncCheckoutApi:
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPaymentLinksResponse:
         """Lists all payment links.
 
@@ -362,7 +363,7 @@ class AsyncCheckoutApi:
         )
 
     async def retrieve_location_settings(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLocationSettingsResponse:
         """Retrieves the location-level settings for a Square-hosted checkout page.
 
@@ -381,7 +382,7 @@ class AsyncCheckoutApi:
         )
 
     async def retrieve_merchant_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveMerchantSettingsResponse:
         """Retrieves the merchant-level settings for a Square-hosted checkout page.
 
@@ -397,7 +398,7 @@ class AsyncCheckoutApi:
         return unwrap(await self._with_raw_response.retrieve_merchant_settings(request_options=request_options))
 
     async def retrieve_payment_link(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrievePaymentLinkResponse:
         """Retrieves a payment link.
 
@@ -418,7 +419,7 @@ class AsyncCheckoutApi:
         location_id: str,
         body: UpdateLocationSettingsRequest | UpdateLocationSettingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateLocationSettingsResponse:
         """Updates the location-level settings for a Square-hosted checkout page.
 
@@ -442,7 +443,7 @@ class AsyncCheckoutApi:
         self,
         body: UpdateMerchantSettingsRequest | UpdateMerchantSettingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateMerchantSettingsResponse:
         """Updates the merchant-level settings for a Square-hosted checkout page.
 
@@ -464,7 +465,7 @@ class AsyncCheckoutApi:
         id_: str,
         body: UpdatePaymentLinkRequest | UpdatePaymentLinkRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdatePaymentLinkResponse:
         """Updates a payment link. You can update the ``payment_link`` fields such as ``description``,
         ``checkout_options``, and ``pre_populated_data``. You cannot update other fields such as the ``order_id``,
@@ -767,7 +768,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         location_id: str,
         body: CreateCheckoutRequest | CreateCheckoutRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCheckoutResponse, RawError]:
         """Links a ``checkoutId`` to a ``checkout_page_url`` that customers are directed to in order to provide their
         payment information using a payment processing workflow hosted on connect.squareup.com.
@@ -800,7 +801,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         self,
         body: CreatePaymentLinkRequest | CreatePaymentLinkRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreatePaymentLinkResponse, RawError]:
         """Creates a Square-hosted checkout page. Applications can share the resulting payment link with their buyer to
         pay for goods and services.
@@ -825,7 +826,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def delete_payment_link(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeletePaymentLinkResponse, RawError]:
         """Deletes a payment link.
 
@@ -852,7 +853,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPaymentLinksResponse, RawError]:
         """Lists all payment links.
 
@@ -880,7 +881,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def retrieve_location_settings(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLocationSettingsResponse, RawError]:
         """Retrieves the location-level settings for a Square-hosted checkout page.
 
@@ -902,7 +903,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def retrieve_merchant_settings(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveMerchantSettingsResponse, RawError]:
         """Retrieves the merchant-level settings for a Square-hosted checkout page.
 
@@ -922,7 +923,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def retrieve_payment_link(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrievePaymentLinkResponse, RawError]:
         """Retrieves a payment link.
 
@@ -948,7 +949,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         location_id: str,
         body: UpdateLocationSettingsRequest | UpdateLocationSettingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateLocationSettingsResponse, RawError]:
         """Updates the location-level settings for a Square-hosted checkout page.
 
@@ -977,7 +978,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         self,
         body: UpdateMerchantSettingsRequest | UpdateMerchantSettingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateMerchantSettingsResponse, RawError]:
         """Updates the merchant-level settings for a Square-hosted checkout page.
 
@@ -1005,7 +1006,7 @@ class AsyncCheckoutApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         id_: str,
         body: UpdatePaymentLinkRequest | UpdatePaymentLinkRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdatePaymentLinkResponse, RawError]:
         """Updates a payment link. You can update the ``payment_link`` fields such as ``description``,
         ``checkout_options``, and ``pre_populated_data``. You cannot update other fields such as the ``order_id``,

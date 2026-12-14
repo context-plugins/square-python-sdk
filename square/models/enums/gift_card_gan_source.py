@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class GiftCardGansource(str, Enum):
+class GiftCardGanSource(str, Enum):
     """Indicates the source that generated the gift card account number (GAN)."""
 
     SQUARE = "SQUARE"
@@ -18,4 +18,4 @@ class GiftCardGansource(str, Enum):
     __str__ = str.__str__
 
 
-GiftCardGansourceOrStr: TypeAlias = Annotated[GiftCardGansource | str, open_enum_validator(GiftCardGansource)]
+GiftCardGanSourceOrStr: TypeAlias = Annotated[GiftCardGanSource | str, open_enum_validator(GiftCardGanSource)]

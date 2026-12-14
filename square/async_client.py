@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -32,7 +34,7 @@ from .apis.locations import AsyncLocations
 from .apis.loyalty import AsyncLoyalty
 from .apis.merchant_custom_attributes import AsyncMerchantCustomAttributes
 from .apis.merchants import AsyncMerchants
-from .apis.oauth import AsyncOauth
+from .apis.o_auth import AsyncOAuth
 from .apis.order_custom_attributes import AsyncOrderCustomAttributes
 from .apis.orders import AsyncOrders
 from .apis.payments import AsyncPayments
@@ -53,7 +55,7 @@ from .base_client import DEFAULT_TIMEOUT, BaseSquareClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
-    ApiKeyHeaderScheme,
+    AsyncApiKeyHeaderScheme,
     AsyncAuthorizationCodeCredentials,
     AsyncAuthorizationCodeCredentialsOrDict,
     AsyncAuthorizationCodeTokenSource,
@@ -62,9 +64,12 @@ from .core import (
     AsyncOAuth2RefreshableScheme,
     AsyncRawClient,
     AsyncRefreshableTokenSource,
+    AsyncSdkHook,
+    AsyncSdkHooksDict,
+    LoggingOptionsOrDict,
     RetryOptionsOrDict,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
 from .server.environment import Environment
@@ -78,17 +83,27 @@ class AsyncSquareClient(BaseSquareClient[AsyncRawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
         oauth2: AsyncAuthorizationCodeCredentialsOrDict[Oauth2Scope] | None = None,
         oauth2_token_source: AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2Scope]] | None = None,
-        oauth2_client_secret: str | None = None,
+        oauth2_client_secret: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
-        super().__init__(environment=environment, base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            environment=environment,
+            base_url=base_url,
+            timeout=timeout,
+            retry_options=retry_options,
+            logging_options=logging_options,
+        )
         self._raw_client = AsyncRawClient(
             http_client=(
                 custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "SquareClient/2.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -98,10 +113,78 @@ class AsyncSquareClient(BaseSquareClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if oauth2_client_secret is None:
+            oauth2_client_secret = os.environ.get("SQUARE_OAUTH2_CLIENT_SECRET", "").strip() or None
         self._auth = AsyncAuthSchemes(
             oauth2=(
                 AsyncOAuth2RefreshableScheme(
-                    credentials=AsyncAuthorizationCodeCredentials[Oauth2Scope].coerce(oauth2),
+                    credentials=AsyncAuthorizationCodeCredentials[Oauth2Scope].coerce(
+                        oauth2,
+                        default_scopes=[
+                            "ADDON_CONFIGURATIONS_READ",
+                            "ADDON_CONFIGURATIONS_WRITE",
+                            "APPOINTMENTS_ALL_READ",
+                            "APPOINTMENTS_ALL_WRITE",
+                            "APPOINTMENTS_BUSINESS_SETTINGS_READ",
+                            "APPOINTMENTS_READ",
+                            "APPOINTMENTS_WRITE",
+                            "BANK_ACCOUNTS_READ",
+                            "CASH_DRAWER_READ",
+                            "CHANNELS_CREATE",
+                            "CHANNELS_READ",
+                            "CHANNELS_UPDATE",
+                            "CUSTOMERS_READ",
+                            "CUSTOMERS_WRITE",
+                            "DEVICES_READ",
+                            "DEVICE_CREDENTIAL_MANAGEMENT",
+                            "DISCOUNT_CODES_READ",
+                            "DISCOUNT_CODES_WRITE",
+                            "DISPUTES_READ",
+                            "DISPUTES_WRITE",
+                            "EMPLOYEES_READ",
+                            "EMPLOYEES_WRITE",
+                            "GIFTCARDS_READ",
+                            "GIFTCARDS_WRITE",
+                            "INVENTORY_READ",
+                            "INVENTORY_WRITE",
+                            "INVOICES_READ",
+                            "INVOICES_WRITE",
+                            "ITEMS_READ",
+                            "ITEMS_WRITE",
+                            "LOYALTY_READ",
+                            "LOYALTY_WRITE",
+                            "MERCHANT_PROFILE_READ",
+                            "MERCHANT_PROFILE_WRITE",
+                            "ONLINE_STORE_SITE_READ",
+                            "ONLINE_STORE_SNIPPETS_READ",
+                            "ONLINE_STORE_SNIPPETS_WRITE",
+                            "ORDERS_READ",
+                            "ORDERS_WRITE",
+                            "PAYMENTS_READ",
+                            "PAYMENTS_WRITE",
+                            "PAYMENTS_WRITE_ADDITIONAL_RECIPIENTS",
+                            "PAYMENTS_WRITE_IN_PERSON",
+                            "PAYMENTS_WRITE_SHARED_ONFILE",
+                            "PAYOUTS_READ",
+                            "PAYOUTS_WRITE",
+                            "PERMISSION_SETS_READ",
+                            "PERMISSION_SETS_WRITE",
+                            "RESERVATIONS_READ",
+                            "RESERVATIONS_WRITE",
+                            "RESTAURANT_CHECKS_READ",
+                            "SETTLEMENTS_READ",
+                            "SUBSCRIPTIONS_READ",
+                            "SUBSCRIPTIONS_WRITE",
+                            "TIMECARDS_READ",
+                            "TIMECARDS_SETTINGS_READ",
+                            "TIMECARDS_SETTINGS_WRITE",
+                            "TIMECARDS_WRITE",
+                            "VENDOR_READ",
+                            "VENDOR_WRITE",
+                            "BANK_ACCOUNTS_WRITE",
+                            "PAYMENT_METHODS_READ",
+                        ],
+                    ),
                     source=(
                         oauth2_token_source
                         if oauth2_token_source is not None
@@ -115,12 +198,12 @@ class AsyncSquareClient(BaseSquareClient[AsyncRawClient]):
                     ),
                 )
                 if oauth2 is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2")
             ),
             oauth2_client_secret=(
-                ApiKeyHeaderScheme("Authorization", oauth2_client_secret)
+                AsyncApiKeyHeaderScheme("Authorization", oauth2_client_secret)
                 if oauth2_client_secret is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_client_secret")
             ),
         )
 
@@ -233,8 +316,8 @@ class AsyncSquareClient(BaseSquareClient[AsyncRawClient]):
         return AsyncMerchants(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def oauth(self) -> AsyncOauth:
-        return AsyncOauth(self._raw_client, self._server, self._auth)
+    def o_auth(self) -> AsyncOAuth:
+        return AsyncOAuth(self._raw_client, self._server, self._auth)
 
     @cached_property
     def order_custom_attributes(self) -> AsyncOrderCustomAttributes:

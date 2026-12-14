@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -177,7 +178,7 @@ class AsyncDevices:
         self,
         body: CreateDeviceCodeRequest | CreateDeviceCodeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateDeviceCodeResponse:
         """Creates a DeviceCode that can be used to login to a Square Terminal device to enter the connected terminal
         mode.
@@ -196,7 +197,7 @@ class AsyncDevices:
         return unwrap(await self._with_raw_response.create_device_code(body, request_options=request_options))
 
     async def get_device(
-        self, device_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, device_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetDeviceResponse:
         """Retrieves Device with the associated ``device_id``.
 
@@ -213,7 +214,7 @@ class AsyncDevices:
         return unwrap(await self._with_raw_response.get_device(device_id, request_options=request_options))
 
     async def get_device_code(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetDeviceCodeResponse:
         """Retrieves DeviceCode with the associated ID.
 
@@ -236,7 +237,7 @@ class AsyncDevices:
         location_id: str | None = None,
         product_type: ProductTypeOrStr | None = None,
         status: DeviceCodeStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDeviceCodesResponse:
         """Lists all DeviceCodes associated with the merchant.
 
@@ -275,7 +276,7 @@ class AsyncDevices:
         sort_order: SortOrderOrStr | None = None,
         limit: int | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListDevicesResponse:
         """List devices associated with the merchant. Currently, only Terminal API devices are supported.
 
@@ -471,7 +472,7 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: CreateDeviceCodeRequest | CreateDeviceCodeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateDeviceCodeResponse, RawError]:
         """Creates a DeviceCode that can be used to login to a Square Terminal device to enter the connected terminal
         mode.
@@ -496,7 +497,7 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def get_device(
-        self, device_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, device_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetDeviceResponse, RawError]:
         """Retrieves Device with the associated ``device_id``.
 
@@ -518,7 +519,7 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def get_device_code(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetDeviceCodeResponse, RawError]:
         """Retrieves DeviceCode with the associated ID.
 
@@ -546,7 +547,7 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         location_id: str | None = None,
         product_type: ProductTypeOrStr | None = None,
         status: DeviceCodeStatusOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDeviceCodesResponse, RawError]:
         """Lists all DeviceCodes associated with the merchant.
 
@@ -587,7 +588,7 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         sort_order: SortOrderOrStr | None = None,
         limit: int | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListDevicesResponse, RawError]:
         """List devices associated with the merchant. Currently, only Terminal API devices are supported.
 

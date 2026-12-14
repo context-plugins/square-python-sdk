@@ -4,7 +4,7 @@
 
 Accessor: `client.gift_cards` · Source: `square/apis/gift_cards.py` · 7 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.gift_cards.create_gift_card
 
@@ -73,18 +73,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `POST /v2/gift-cards/from-gan`
 - **Auth**: `oauth2`
-- **Signature**: `def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `RetrieveGiftCardFromGanresponse`
-- **Returns (raw)**: `ApiResult[RetrieveGiftCardFromGanresponse, RawError]`
+- **Returns (parsed)**: `RetrieveGiftCardFromGanResponse`
+- **Returns (raw)**: `ApiResult[RetrieveGiftCardFromGanResponse, RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `RetrieveGiftCardFromGanrequest` | `square/models/retrieve_gift_card_from_ganrequest.py` |
-| `RetrieveGiftCardFromGanrequestDict` | `square/models/retrieve_gift_card_from_ganrequest.py` |
-| `RetrieveGiftCardFromGanresponse` | `square/models/retrieve_gift_card_from_ganresponse.py` |
+| `RetrieveGiftCardFromGanRequest` | `square/models/retrieve_gift_card_from_gan_request.py` |
+| `RetrieveGiftCardFromGanRequestDict` | `square/models/retrieve_gift_card_from_gan_request.py` |
+| `RetrieveGiftCardFromGanResponse` | `square/models/retrieve_gift_card_from_gan_response.py` |
 
 ### client.gift_cards.retrieve_gift_card_from_nonce
 

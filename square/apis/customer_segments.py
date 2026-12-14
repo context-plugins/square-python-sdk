@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -83,7 +84,7 @@ class AsyncCustomerSegments:
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerSegmentsResponse:
         """Retrieves the list of customer segments of a business.
 
@@ -110,7 +111,7 @@ class AsyncCustomerSegments:
         )
 
     async def retrieve_customer_segment(
-        self, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCustomerSegmentResponse:
         """Retrieves a specific customer segment as identified by the ``segment_id`` value.
 
@@ -195,7 +196,7 @@ class AsyncCustomerSegmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerSegmentsResponse, RawError]:
         """Retrieves the list of customer segments of a business.
 
@@ -223,7 +224,7 @@ class AsyncCustomerSegmentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def retrieve_customer_segment(
-        self, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCustomerSegmentResponse, RawError]:
         """Retrieves a specific customer segment as identified by the ``segment_id`` value.
 

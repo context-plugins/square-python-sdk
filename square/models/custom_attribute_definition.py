@@ -26,7 +26,7 @@ class CustomAttributeDefinition(SdkBaseModel):
     This field can not be changed after the custom attribute definition is created. This field is required when creating
     a definition and must be unique per application, seller, and resource type."""
 
-    schema_value: OptionalNullable[Any] = Field(default=UNSET, alias="schema")
+    schema_value: OptionalNullable[dict[str, Any]] = Field(default=UNSET, alias="schema")
     """The JSON schema for the custom attribute definition, which determines the data type of the corresponding custom
     attributes. For more information, see `Custom Attributes Overview
     <https://developer.squareup.com/docs/devtools/customattributes/overview>`__. This field is required when creating a
@@ -69,7 +69,7 @@ class CustomAttributeDefinition(SdkBaseModel):
 
 class CustomAttributeDefinitionDict(TypedDict):
     key: NotRequired[str | None]
-    schema_value: NotRequired[Any | None]
+    schema_value: NotRequired[dict[str, Any] | None]
     name: NotRequired[str | None]
     description: NotRequired[str | None]
     visibility: NotRequired[CustomAttributeDefinitionVisibilityOrStr]

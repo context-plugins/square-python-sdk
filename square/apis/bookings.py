@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -421,7 +422,7 @@ class AsyncBookings:
         self,
         body: BulkRetrieveBookingsRequest | BulkRetrieveBookingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkRetrieveBookingsResponse:
         """Bulk-Retrieves a list of bookings by booking IDs.
 
@@ -446,7 +447,7 @@ class AsyncBookings:
         self,
         body: BulkRetrieveTeamMemberBookingProfilesRequest | BulkRetrieveTeamMemberBookingProfilesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkRetrieveTeamMemberBookingProfilesResponse:
         """Retrieves one or more team members' booking profiles.
 
@@ -472,7 +473,7 @@ class AsyncBookings:
         booking_id: str,
         body: CancelBookingRequest | CancelBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CancelBookingResponse:
         """Cancels an existing booking.
 
@@ -501,7 +502,7 @@ class AsyncBookings:
         self,
         body: CreateBookingRequest | CreateBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateBookingResponse:
         """Creates a booking.
 
@@ -542,7 +543,7 @@ class AsyncBookings:
         location_id: str | None = None,
         start_at_min: str | None = None,
         start_at_max: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBookingsResponse:
         """Retrieve a collection of bookings.
 
@@ -590,7 +591,7 @@ class AsyncBookings:
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListLocationBookingProfilesResponse:
         """Lists location booking profiles of a seller.
 
@@ -619,7 +620,7 @@ class AsyncBookings:
         limit: int | None = None,
         cursor: str | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTeamMemberBookingProfilesResponse:
         """Lists booking profiles for team members.
 
@@ -650,7 +651,7 @@ class AsyncBookings:
         )
 
     async def retrieve_booking(
-        self, booking_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, booking_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveBookingResponse:
         """Retrieves a booking.
 
@@ -671,7 +672,7 @@ class AsyncBookings:
         return unwrap(await self._with_raw_response.retrieve_booking(booking_id, request_options=request_options))
 
     async def retrieve_business_booking_profile(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveBusinessBookingProfileResponse:
         """Retrieves a seller's booking profile.
 
@@ -687,7 +688,7 @@ class AsyncBookings:
         return unwrap(await self._with_raw_response.retrieve_business_booking_profile(request_options=request_options))
 
     async def retrieve_location_booking_profile(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLocationBookingProfileResponse:
         """Retrieves a seller's location booking profile.
 
@@ -708,7 +709,7 @@ class AsyncBookings:
         )
 
     async def retrieve_team_member_booking_profile(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTeamMemberBookingProfileResponse:
         """Retrieves a team member's booking profile.
 
@@ -732,7 +733,7 @@ class AsyncBookings:
         self,
         body: SearchAvailabilityRequest | SearchAvailabilityRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchAvailabilityResponse:
         """Searches for availabilities for booking.
 
@@ -758,7 +759,7 @@ class AsyncBookings:
         booking_id: str,
         body: UpdateBookingRequest | UpdateBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateBookingResponse:
         """Updates a booking.
 
@@ -1213,7 +1214,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: BulkRetrieveBookingsRequest | BulkRetrieveBookingsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkRetrieveBookingsResponse, RawError]:
         """Bulk-Retrieves a list of bookings by booking IDs.
 
@@ -1244,7 +1245,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: BulkRetrieveTeamMemberBookingProfilesRequest | BulkRetrieveTeamMemberBookingProfilesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkRetrieveTeamMemberBookingProfilesResponse, RawError]:
         """Retrieves one or more team members' booking profiles.
 
@@ -1274,7 +1275,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         booking_id: str,
         body: CancelBookingRequest | CancelBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CancelBookingResponse, RawError]:
         """Cancels an existing booking.
 
@@ -1310,7 +1311,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreateBookingRequest | CreateBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateBookingResponse, RawError]:
         """Creates a booking.
 
@@ -1357,7 +1358,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         location_id: str | None = None,
         start_at_min: str | None = None,
         start_at_max: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBookingsResponse, RawError]:
         """Retrieve a collection of bookings.
 
@@ -1407,7 +1408,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListLocationBookingProfilesResponse, RawError]:
         """Lists location booking profiles of a seller.
 
@@ -1437,7 +1438,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         limit: int | None = None,
         cursor: str | None = None,
         location_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTeamMemberBookingProfilesResponse, RawError]:
         """Lists booking profiles for team members.
 
@@ -1470,7 +1471,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_booking(
-        self, booking_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, booking_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveBookingResponse, RawError]:
         """Retrieves a booking.
 
@@ -1496,7 +1497,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_business_booking_profile(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveBusinessBookingProfileResponse, RawError]:
         """Retrieves a seller's booking profile.
 
@@ -1516,7 +1517,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_location_booking_profile(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLocationBookingProfileResponse, RawError]:
         """Retrieves a seller's location booking profile.
 
@@ -1538,7 +1539,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_team_member_booking_profile(
-        self, team_member_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, team_member_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTeamMemberBookingProfileResponse, RawError]:
         """Retrieves a team member's booking profile.
 
@@ -1563,7 +1564,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: SearchAvailabilityRequest | SearchAvailabilityRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchAvailabilityResponse, RawError]:
         """Searches for availabilities for booking.
 
@@ -1595,7 +1596,7 @@ class AsyncBookingsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         booking_id: str,
         body: UpdateBookingRequest | UpdateBookingRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateBookingResponse, RawError]:
         """Updates a booking.
 

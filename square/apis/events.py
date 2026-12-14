@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -109,7 +110,9 @@ class AsyncEvents:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncEventsWithRawResponse(client, server, auth)
 
-    async def disable_events(self, *, request_options: RequestOptionsOrDict | None = None) -> DisableEventsResponse:
+    async def disable_events(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> DisableEventsResponse:
         """Disables events to prevent them from being searchable. All events are disabled by default. You must enable
         events to make them searchable. Disabling events for a specific time period prevents them from being searchable,
         even if you re-enable them later.
@@ -125,7 +128,7 @@ class AsyncEvents:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.disable_events(request_options=request_options))
 
-    async def enable_events(self, *, request_options: RequestOptionsOrDict | None = None) -> EnableEventsResponse:
+    async def enable_events(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> EnableEventsResponse:
         """Enables events to make them searchable. Only events that occur while in the enabled state are searchable.
 
         Args:
@@ -140,7 +143,7 @@ class AsyncEvents:
         return unwrap(await self._with_raw_response.enable_events(request_options=request_options))
 
     async def list_event_types(
-        self, *, api_version: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, api_version: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListEventTypesResponse:
         """Lists all event types that you can subscribe to as webhooks or query using the Events API.
 
@@ -163,7 +166,7 @@ class AsyncEvents:
         self,
         body: SearchEventsRequest | SearchEventsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchEventsResponse:
         """Search for Square API events that occur within a 28-day timeframe.
 
@@ -283,7 +286,7 @@ class EventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def disable_events(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DisableEventsResponse, RawError]:
         """Disables events to prevent them from being searchable. All events are disabled by default. You must enable
         events to make them searchable. Disabling events for a specific time period prevents them from being searchable,
@@ -306,7 +309,7 @@ class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def enable_events(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[EnableEventsResponse, RawError]:
         """Enables events to make them searchable. Only events that occur while in the enabled state are searchable.
 
@@ -327,7 +330,7 @@ class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def list_event_types(
-        self, *, api_version: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, api_version: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListEventTypesResponse, RawError]:
         """Lists all event types that you can subscribe to as webhooks or query using the Events API.
 
@@ -353,7 +356,7 @@ class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         self,
         body: SearchEventsRequest | SearchEventsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchEventsResponse, RawError]:
         """Search for Square API events that occur within a 28-day timeframe.
 

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -258,7 +259,7 @@ class AsyncWebhookSubscriptions:
         self,
         body: CreateWebhookSubscriptionRequest | CreateWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateWebhookSubscriptionResponse:
         """Creates a webhook subscription.
 
@@ -276,7 +277,7 @@ class AsyncWebhookSubscriptions:
         return unwrap(await self._with_raw_response.create_webhook_subscription(body, request_options=request_options))
 
     async def delete_webhook_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteWebhookSubscriptionResponse:
         """Deletes a webhook subscription.
 
@@ -295,7 +296,7 @@ class AsyncWebhookSubscriptions:
         )
 
     async def list_webhook_event_types(
-        self, *, api_version: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, api_version: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListWebhookEventTypesResponse:
         """Lists all webhook event types that can be subscribed to.
 
@@ -323,7 +324,7 @@ class AsyncWebhookSubscriptions:
         include_disabled: bool | None = False,
         sort_order: SortOrderOrStr | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWebhookSubscriptionsResponse:
         """Lists all webhook subscriptions owned by your application.
 
@@ -357,7 +358,7 @@ class AsyncWebhookSubscriptions:
         )
 
     async def retrieve_webhook_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveWebhookSubscriptionResponse:
         """Retrieves a webhook subscription identified by its ID.
 
@@ -382,7 +383,7 @@ class AsyncWebhookSubscriptions:
         subscription_id: str,
         body: TestWebhookSubscriptionRequest | TestWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TestWebhookSubscriptionResponse:
         """Tests a webhook subscription by sending a test event to the notification URL.
 
@@ -409,7 +410,7 @@ class AsyncWebhookSubscriptions:
         subscription_id: str,
         body: UpdateWebhookSubscriptionRequest | UpdateWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateWebhookSubscriptionResponse:
         """Updates a webhook subscription.
 
@@ -436,7 +437,7 @@ class AsyncWebhookSubscriptions:
         subscription_id: str,
         body: UpdateWebhookSubscriptionSignatureKeyRequest | UpdateWebhookSubscriptionSignatureKeyRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateWebhookSubscriptionSignatureKeyResponse:
         """Updates a webhook subscription by replacing the existing signature key with a new one.
 
@@ -699,7 +700,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         self,
         body: CreateWebhookSubscriptionRequest | CreateWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateWebhookSubscriptionResponse, RawError]:
         """Creates a webhook subscription.
 
@@ -723,7 +724,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def delete_webhook_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteWebhookSubscriptionResponse, RawError]:
         """Deletes a webhook subscription.
 
@@ -746,7 +747,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def list_webhook_event_types(
-        self, *, api_version: str | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, api_version: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListWebhookEventTypesResponse, RawError]:
         """Lists all webhook event types that can be subscribed to.
 
@@ -775,7 +776,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         include_disabled: bool | None = False,
         sort_order: SortOrderOrStr | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWebhookSubscriptionsResponse, RawError]:
         """Lists all webhook subscriptions owned by your application.
 
@@ -811,7 +812,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         )
 
     async def retrieve_webhook_subscription(
-        self, subscription_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, subscription_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveWebhookSubscriptionResponse, RawError]:
         """Retrieves a webhook subscription identified by its ID.
 
@@ -837,7 +838,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         subscription_id: str,
         body: TestWebhookSubscriptionRequest | TestWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TestWebhookSubscriptionResponse, RawError]:
         """Tests a webhook subscription by sending a test event to the notification URL.
 
@@ -867,7 +868,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         subscription_id: str,
         body: UpdateWebhookSubscriptionRequest | UpdateWebhookSubscriptionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateWebhookSubscriptionResponse, RawError]:
         """Updates a webhook subscription.
 
@@ -897,7 +898,7 @@ class AsyncWebhookSubscriptionsWithRawResponse(SecuredRawResponse[AsyncRawClient
         subscription_id: str,
         body: UpdateWebhookSubscriptionSignatureKeyRequest | UpdateWebhookSubscriptionSignatureKeyRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateWebhookSubscriptionSignatureKeyResponse, RawError]:
         """Updates a webhook subscription by replacing the existing signature key with a new one.
 

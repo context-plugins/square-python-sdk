@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -25,9 +26,9 @@ from ..models.revoke_token_response import RevokeTokenResponse
 from ..server.server import Server
 
 
-class Oauth:
+class OAuth:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
-        self._with_raw_response = OauthWithRawResponse(client, server, auth)
+        self._with_raw_response = OAuthWithRawResponse(client, server, auth)
 
     def obtain_token(
         self, body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
@@ -129,16 +130,19 @@ class Oauth:
         return unwrap(self._with_raw_response.revoke_token(body, request_options=request_options))
 
     @property
-    def with_raw_response(self) -> OauthWithRawResponse:
+    def with_raw_response(self) -> OAuthWithRawResponse:
         return self._with_raw_response
 
 
-class AsyncOauth:
+class AsyncOAuth:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
-        self._with_raw_response = AsyncOauthWithRawResponse(client, server, auth)
+        self._with_raw_response = AsyncOAuthWithRawResponse(client, server, auth)
 
     async def obtain_token(
-        self, body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: ObtainTokenRequest | ObtainTokenRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ObtainTokenResponse:
         """Returns an OAuth access token and refresh token using the ``authorization_code`` or ``refresh_token`` grant
         type.
@@ -175,7 +179,7 @@ class AsyncOauth:
         return unwrap(await self._with_raw_response.obtain_token(body, request_options=request_options))
 
     async def retrieve_token_status(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTokenStatusResponse:
         """Returns information about an `OAuth access token
         <https://developer.squareup.com/docs/build-basics/access-tokens#get-an-oauth-access-token>`__ or an
@@ -207,7 +211,10 @@ class AsyncOauth:
         return unwrap(await self._with_raw_response.retrieve_token_status(request_options=request_options))
 
     async def revoke_token(
-        self, body: RevokeTokenRequest | RevokeTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: RevokeTokenRequest | RevokeTokenRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RevokeTokenResponse:
         """Revokes an access token generated with the OAuth flow.
 
@@ -237,11 +244,11 @@ class AsyncOauth:
         return unwrap(await self._with_raw_response.revoke_token(body, request_options=request_options))
 
     @property
-    def with_raw_response(self) -> AsyncOauthWithRawResponse:
+    def with_raw_response(self) -> AsyncOAuthWithRawResponse:
         return self._with_raw_response
 
 
-class OauthWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
+class OAuthWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def obtain_token(
         self, body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[ObtainTokenResponse, RawError]:
@@ -357,9 +364,12 @@ class OauthWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         )
 
 
-class AsyncOauthWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
+class AsyncOAuthWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def obtain_token(
-        self, body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: ObtainTokenRequest | ObtainTokenRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ObtainTokenResponse, RawError]:
         """Returns an OAuth access token and refresh token using the ``authorization_code`` or ``refresh_token`` grant
         type.
@@ -401,7 +411,7 @@ class AsyncOauthWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def retrieve_token_status(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTokenStatusResponse, RawError]:
         """Returns information about an `OAuth access token
         <https://developer.squareup.com/docs/build-basics/access-tokens#get-an-oauth-access-token>`__ or an
@@ -438,7 +448,10 @@ class AsyncOauthWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def revoke_token(
-        self, body: RevokeTokenRequest | RevokeTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: RevokeTokenRequest | RevokeTokenRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RevokeTokenResponse, RawError]:
         """Revokes an access token generated with the OAuth flow.
 

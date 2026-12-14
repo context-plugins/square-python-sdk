@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -153,7 +154,7 @@ class AsyncCustomerGroups:
         self,
         body: CreateCustomerGroupRequest | CreateCustomerGroupRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCustomerGroupResponse:
         """Creates a new customer group for a business.
 
@@ -173,7 +174,7 @@ class AsyncCustomerGroups:
         return unwrap(await self._with_raw_response.create_customer_group(body, request_options=request_options))
 
     async def delete_customer_group(
-        self, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCustomerGroupResponse:
         """Deletes a customer group as identified by the ``group_id`` value.
 
@@ -194,7 +195,7 @@ class AsyncCustomerGroups:
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomerGroupsResponse:
         """Retrieves the list of customer groups of a business.
 
@@ -221,7 +222,7 @@ class AsyncCustomerGroups:
         )
 
     async def retrieve_customer_group(
-        self, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCustomerGroupResponse:
         """Retrieves a specific customer group as identified by the ``group_id`` value.
 
@@ -242,7 +243,7 @@ class AsyncCustomerGroups:
         group_id: str,
         body: UpdateCustomerGroupRequest | UpdateCustomerGroupRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateCustomerGroupResponse:
         """Updates a customer group as identified by the ``group_id`` value.
 
@@ -410,7 +411,7 @@ class AsyncCustomerGroupsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         self,
         body: CreateCustomerGroupRequest | CreateCustomerGroupRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCustomerGroupResponse, RawError]:
         """Creates a new customer group for a business.
 
@@ -436,7 +437,7 @@ class AsyncCustomerGroupsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def delete_customer_group(
-        self, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCustomerGroupResponse, RawError]:
         """Deletes a customer group as identified by the ``group_id`` value.
 
@@ -463,7 +464,7 @@ class AsyncCustomerGroupsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomerGroupsResponse, RawError]:
         """Retrieves the list of customer groups of a business.
 
@@ -491,7 +492,7 @@ class AsyncCustomerGroupsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def retrieve_customer_group(
-        self, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCustomerGroupResponse, RawError]:
         """Retrieves a specific customer group as identified by the ``group_id`` value.
 
@@ -517,7 +518,7 @@ class AsyncCustomerGroupsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         group_id: str,
         body: UpdateCustomerGroupRequest | UpdateCustomerGroupRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateCustomerGroupResponse, RawError]:
         """Updates a customer group as identified by the ``group_id`` value.
 

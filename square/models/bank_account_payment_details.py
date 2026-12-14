@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .achdetails import Achdetails, AchdetailsDict
+from .ach_details import AchDetails, AchDetailsDict
 from .error import Error, ErrorDict
 
 
@@ -30,7 +30,7 @@ class BankAccountPaymentDetails(SdkBaseModel):
     statement_description: OptionalNullable[str] = UNSET
     """The statement description as sent to the bank."""
 
-    ach_details: Optional[Achdetails] = UNSET
+    ach_details: Optional[AchDetails] = UNSET
     """ACH-specific details about ``BANK_ACCOUNT`` type payments with the ``transfer_type`` of ``ACH``."""
 
     errors: OptionalNullable[list[Error]] = UNSET
@@ -44,5 +44,5 @@ class BankAccountPaymentDetailsDict(TypedDict):
     fingerprint: NotRequired[str | None]
     country: NotRequired[str | None]
     statement_description: NotRequired[str | None]
-    ach_details: NotRequired[AchdetailsDict]
+    ach_details: NotRequired[AchDetailsDict]
     errors: NotRequired[list[ErrorDict] | None]

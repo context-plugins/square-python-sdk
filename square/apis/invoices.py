@@ -7,6 +7,7 @@ from ..core import (
     ApiResult,
     AsyncFileInput,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     FileInput,
     RawClient,
     RawError,
@@ -327,7 +328,7 @@ class AsyncInvoices:
         invoice_id: str,
         body: CancelInvoiceRequest | CancelInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CancelInvoiceResponse:
         """Cancels an invoice. The seller cannot collect payments for the canceled invoice.
 
@@ -352,7 +353,7 @@ class AsyncInvoices:
         self,
         body: CreateInvoiceRequest | CreateInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateInvoiceResponse:
         """Creates a draft `invoice <entity:Invoice>`__ for an order created using the Orders API.
 
@@ -378,7 +379,7 @@ class AsyncInvoices:
         *,
         request: CreateInvoiceAttachmentRequest | CreateInvoiceAttachmentRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateInvoiceAttachmentResponse:
         """Uploads a file and attaches it to an invoice. This endpoint accepts HTTP multipart/form-data file uploads
         with a JSON ``request`` part and a ``file`` part. The ``file`` part must be a ``readable stream`` that contains
@@ -408,7 +409,7 @@ class AsyncInvoices:
         )
 
     async def delete_invoice(
-        self, invoice_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteInvoiceResponse:
         """Deletes the specified invoice. When an invoice is deleted, the associated order status changes to CANCELED.
         You can only delete a draft invoice (you cannot delete a published invoice, including one that is scheduled for
@@ -432,7 +433,7 @@ class AsyncInvoices:
         )
 
     async def delete_invoice_attachment(
-        self, invoice_id: str, attachment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, attachment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteInvoiceAttachmentResponse:
         """Removes an attachment from an invoice and permanently deletes the file. Attachments can be removed only from
         invoices in the ``DRAFT``, ``SCHEDULED``, ``UNPAID``, or ``PARTIALLY_PAID`` state.
@@ -455,7 +456,7 @@ class AsyncInvoices:
         )
 
     async def get_invoice(
-        self, invoice_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetInvoiceResponse:
         """Retrieves an invoice by invoice ID.
 
@@ -477,7 +478,7 @@ class AsyncInvoices:
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInvoicesResponse:
         """Returns a list of invoices for a given location. The response is paginated. If truncated, the response
         includes a ``cursor`` that you use in a subsequent request to retrieve the next set of invoices.
@@ -508,7 +509,7 @@ class AsyncInvoices:
         invoice_id: str,
         body: PublishInvoiceRequest | PublishInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublishInvoiceResponse:
         """Publishes the specified draft invoice.
 
@@ -541,7 +542,7 @@ class AsyncInvoices:
         self,
         body: SearchInvoicesRequest | SearchInvoicesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchInvoicesResponse:
         """Searches for invoices from a location specified in the filter. You can optionally specify customers in the
         filter for whom to retrieve invoices. In the current implementation, you can only specify one location and
@@ -568,7 +569,7 @@ class AsyncInvoices:
         invoice_id: str,
         body: UpdateInvoiceRequest | UpdateInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateInvoiceResponse:
         """Updates an invoice. This endpoint supports sparse updates, so you only need to specify the fields you want to
         change along with the required ``version`` field. Some restrictions apply to updating invoices. For example, you
@@ -923,7 +924,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         invoice_id: str,
         body: CancelInvoiceRequest | CancelInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CancelInvoiceResponse, RawError]:
         """Cancels an invoice. The seller cannot collect payments for the canceled invoice.
 
@@ -955,7 +956,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreateInvoiceRequest | CreateInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateInvoiceResponse, RawError]:
         """Creates a draft `invoice <entity:Invoice>`__ for an order created using the Orders API.
 
@@ -987,7 +988,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         request: CreateInvoiceAttachmentRequest | CreateInvoiceAttachmentRequestDict | None = None,
         image_file: AsyncFileInput | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateInvoiceAttachmentResponse, RawError]:
         """Uploads a file and attaches it to an invoice. This endpoint accepts HTTP multipart/form-data file uploads
         with a JSON ``request`` part and a ``file`` part. The ``file`` part must be a ``readable stream`` that contains
@@ -1023,7 +1024,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def delete_invoice(
-        self, invoice_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteInvoiceResponse, RawError]:
         """Deletes the specified invoice. When an invoice is deleted, the associated order status changes to CANCELED.
         You can only delete a draft invoice (you cannot delete a published invoice, including one that is scheduled for
@@ -1052,7 +1053,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def delete_invoice_attachment(
-        self, invoice_id: str, attachment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, attachment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteInvoiceAttachmentResponse, RawError]:
         """Removes an attachment from an invoice and permanently deletes the file. Attachments can be removed only from
         invoices in the ``DRAFT``, ``SCHEDULED``, ``UNPAID``, or ``PARTIALLY_PAID`` state.
@@ -1077,7 +1078,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_invoice(
-        self, invoice_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, invoice_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetInvoiceResponse, RawError]:
         """Retrieves an invoice by invoice ID.
 
@@ -1104,7 +1105,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInvoicesResponse, RawError]:
         """Returns a list of invoices for a given location. The response is paginated. If truncated, the response
         includes a ``cursor`` that you use in a subsequent request to retrieve the next set of invoices.
@@ -1140,7 +1141,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         invoice_id: str,
         body: PublishInvoiceRequest | PublishInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublishInvoiceResponse, RawError]:
         """Publishes the specified draft invoice.
 
@@ -1180,7 +1181,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: SearchInvoicesRequest | SearchInvoicesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchInvoicesResponse, RawError]:
         """Searches for invoices from a location specified in the filter. You can optionally specify customers in the
         filter for whom to retrieve invoices. In the current implementation, you can only specify one location and
@@ -1213,7 +1214,7 @@ class AsyncInvoicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         invoice_id: str,
         body: UpdateInvoiceRequest | UpdateInvoiceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateInvoiceResponse, RawError]:
         """Updates an invoice. This endpoint supports sparse updates, so you only need to specify the fields you want to
         change along with the required ``version`` field. Some restrictions apply to updating invoices. For example, you

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -307,7 +308,7 @@ class AsyncTransferOrderApi:
         transfer_order_id: str,
         body: CancelTransferOrderRequest | CancelTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CancelTransferOrderResponse:
         """Cancels a transfer order in `STARTED <entity:TransferOrderStatus>`__ or `PARTIALLY_RECEIVED
         <entity:TransferOrderStatus>`__ status. Any unreceived quantities will no longer be receivable and will be
@@ -342,7 +343,7 @@ class AsyncTransferOrderApi:
         self,
         body: CreateTransferOrderRequest | CreateTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTransferOrderResponse:
         """Creates a new transfer order in `DRAFT <entity:TransferOrderStatus>`__ status. A transfer order represents
         the intent to move `CatalogItemVariation <entity:CatalogItemVariation>`__s from one `Location
@@ -379,7 +380,11 @@ class AsyncTransferOrderApi:
         return unwrap(await self._with_raw_response.create_transfer_order(body, request_options=request_options))
 
     async def delete_transfer_order(
-        self, transfer_order_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        transfer_order_id: str,
+        *,
+        version: int | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DeleteTransferOrderResponse:
         """Deletes a transfer order in `DRAFT <entity:TransferOrderStatus>`__ status. Only draft orders can be deleted.
         Once an order is started via `StartTransferOrder <api-endpoint:TransferOrders-StartTransferOrder>`__, it can no
@@ -409,7 +414,7 @@ class AsyncTransferOrderApi:
         transfer_order_id: str,
         body: ReceiveTransferOrderRequest | ReceiveTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ReceiveTransferOrderResponse:
         """Records receipt of `CatalogItemVariation <entity:CatalogItemVariation>`__s for a transfer order. This
         endpoint supports partial receiving - you can receive items in multiple batches.
@@ -450,7 +455,7 @@ class AsyncTransferOrderApi:
         )
 
     async def retrieve_transfer_order(
-        self, transfer_order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, transfer_order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTransferOrderResponse:
         """Retrieves a specific `TransferOrder <entity:TransferOrder>`__ by ID. Returns the complete order details
         including:
@@ -478,7 +483,7 @@ class AsyncTransferOrderApi:
         self,
         body: SearchTransferOrdersRequest | SearchTransferOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTransferOrdersResponse:
         """Searches for transfer orders using filters. Returns a paginated list of matching `TransferOrder
         <entity:TransferOrder>`__s sorted by creation date.
@@ -506,7 +511,7 @@ class AsyncTransferOrderApi:
         transfer_order_id: str,
         body: StartTransferOrderRequest | StartTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> StartTransferOrderResponse:
         """Changes a `DRAFT <entity:TransferOrderStatus>`__ transfer order to `STARTED <entity:TransferOrderStatus>`__
         status. This decrements inventory at the source `Location <entity:Location>`__ and marks it as in-transit.
@@ -538,7 +543,7 @@ class AsyncTransferOrderApi:
         transfer_order_id: str,
         body: UpdateTransferOrderRequest | UpdateTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateTransferOrderResponse:
         """Updates an existing transfer order. This endpoint supports sparse updates, allowing you to modify specific
         fields without affecting others.
@@ -869,7 +874,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         transfer_order_id: str,
         body: CancelTransferOrderRequest | CancelTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CancelTransferOrderResponse, RawError]:
         """Cancels a transfer order in `STARTED <entity:TransferOrderStatus>`__ or `PARTIALLY_RECEIVED
         <entity:TransferOrderStatus>`__ status. Any unreceived quantities will no longer be receivable and will be
@@ -907,7 +912,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         self,
         body: CreateTransferOrderRequest | CreateTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTransferOrderResponse, RawError]:
         """Creates a new transfer order in `DRAFT <entity:TransferOrderStatus>`__ status. A transfer order represents
         the intent to move `CatalogItemVariation <entity:CatalogItemVariation>`__s from one `Location
@@ -950,7 +955,11 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def delete_transfer_order(
-        self, transfer_order_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self,
+        transfer_order_id: str,
+        *,
+        version: int | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DeleteTransferOrderResponse, RawError]:
         """Deletes a transfer order in `DRAFT <entity:TransferOrderStatus>`__ status. Only draft orders can be deleted.
         Once an order is started via `StartTransferOrder <api-endpoint:TransferOrders-StartTransferOrder>`__, it can no
@@ -983,7 +992,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         transfer_order_id: str,
         body: ReceiveTransferOrderRequest | ReceiveTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ReceiveTransferOrderResponse, RawError]:
         """Records receipt of `CatalogItemVariation <entity:CatalogItemVariation>`__s for a transfer order. This
         endpoint supports partial receiving - you can receive items in multiple batches.
@@ -1027,7 +1036,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def retrieve_transfer_order(
-        self, transfer_order_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, transfer_order_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTransferOrderResponse, RawError]:
         """Retrieves a specific `TransferOrder <entity:TransferOrder>`__ by ID. Returns the complete order details
         including:
@@ -1058,7 +1067,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         self,
         body: SearchTransferOrdersRequest | SearchTransferOrdersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTransferOrdersResponse, RawError]:
         """Searches for transfer orders using filters. Returns a paginated list of matching `TransferOrder
         <entity:TransferOrder>`__s sorted by creation date.
@@ -1092,7 +1101,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         transfer_order_id: str,
         body: StartTransferOrderRequest | StartTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[StartTransferOrderResponse, RawError]:
         """Changes a `DRAFT <entity:TransferOrderStatus>`__ transfer order to `STARTED <entity:TransferOrderStatus>`__
         status. This decrements inventory at the source `Location <entity:Location>`__ and marks it as in-transit.
@@ -1129,7 +1138,7 @@ class AsyncTransferOrderApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         transfer_order_id: str,
         body: UpdateTransferOrderRequest | UpdateTransferOrderRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateTransferOrderResponse, RawError]:
         """Updates an existing transfer order. This endpoint supports sparse updates, allowing you to modify specific
         fields without affecting others.

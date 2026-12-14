@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -426,7 +427,7 @@ class AsyncCustomers:
         self._with_raw_response = AsyncCustomersWithRawResponse(client, server, auth)
 
     async def add_group_to_customer(
-        self, customer_id: str, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> AddGroupToCustomerResponse:
         """Adds a group membership to a customer.
 
@@ -452,7 +453,7 @@ class AsyncCustomers:
         self,
         body: BulkCreateCustomersRequest | BulkCreateCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkCreateCustomersResponse:
         """Creates multiple `customer profiles <entity:Customer>`__ for a business.
 
@@ -483,7 +484,7 @@ class AsyncCustomers:
         self,
         body: BulkDeleteCustomersRequest | BulkDeleteCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkDeleteCustomersResponse:
         """Deletes multiple customer profiles.
 
@@ -506,7 +507,7 @@ class AsyncCustomers:
         self,
         body: BulkRetrieveCustomersRequest | BulkRetrieveCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkRetrieveCustomersResponse:
         """Retrieves multiple customer profiles.
 
@@ -529,7 +530,7 @@ class AsyncCustomers:
         self,
         body: BulkUpdateCustomersRequest | BulkUpdateCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpdateCustomersResponse:
         """Updates multiple customer profiles.
 
@@ -552,7 +553,7 @@ class AsyncCustomers:
         self,
         body: CreateCustomerRequest | CreateCustomerRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCustomerResponse:
         """Creates a new customer for a business.
 
@@ -582,7 +583,7 @@ class AsyncCustomers:
         customer_id: str,
         body: CreateCustomerCardRequest | CreateCustomerCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateCustomerCardResponse:
         """Adds a card on file to an existing customer.
 
@@ -606,7 +607,7 @@ class AsyncCustomers:
         )
 
     async def delete_customer(
-        self, customer_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCustomerResponse:
         """Deletes a customer profile from a business.
 
@@ -633,7 +634,7 @@ class AsyncCustomers:
         )
 
     async def delete_customer_card(
-        self, customer_id: str, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteCustomerCardResponse:
         """Removes a card on file from a customer.
 
@@ -660,7 +661,7 @@ class AsyncCustomers:
         sort_field: CustomerSortFieldOrStr | None = None,
         sort_order: SortOrderOrStr | None = None,
         count: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCustomersResponse:
         """Lists customer profiles associated with a Square account.
 
@@ -701,7 +702,7 @@ class AsyncCustomers:
         )
 
     async def remove_group_from_customer(
-        self, customer_id: str, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RemoveGroupFromCustomerResponse:
         """Removes a group membership from a customer.
 
@@ -726,7 +727,7 @@ class AsyncCustomers:
         )
 
     async def retrieve_customer(
-        self, customer_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCustomerResponse:
         """Returns details for a single customer.
 
@@ -746,7 +747,7 @@ class AsyncCustomers:
         self,
         body: SearchCustomersRequest | SearchCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchCustomersResponse:
         """Searches the customer profiles associated with a Square account using one or more supported query filters.
 
@@ -775,7 +776,7 @@ class AsyncCustomers:
         customer_id: str,
         body: UpdateCustomerRequest | UpdateCustomerRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateCustomerResponse:
         """Updates a customer profile. This endpoint supports sparse updates, so only new or changed fields are required
         in the request. To add or update a field, specify the new value. To remove a field, specify ``null``.
@@ -1248,7 +1249,7 @@ class CustomersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def add_group_to_customer(
-        self, customer_id: str, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[AddGroupToCustomerResponse, RawError]:
         """Adds a group membership to a customer.
 
@@ -1278,7 +1279,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BulkCreateCustomersRequest | BulkCreateCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkCreateCustomersResponse, RawError]:
         """Creates multiple `customer profiles <entity:Customer>`__ for a business.
 
@@ -1315,7 +1316,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BulkDeleteCustomersRequest | BulkDeleteCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkDeleteCustomersResponse, RawError]:
         """Deletes multiple customer profiles.
 
@@ -1344,7 +1345,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BulkRetrieveCustomersRequest | BulkRetrieveCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkRetrieveCustomersResponse, RawError]:
         """Retrieves multiple customer profiles.
 
@@ -1373,7 +1374,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BulkUpdateCustomersRequest | BulkUpdateCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpdateCustomersResponse, RawError]:
         """Updates multiple customer profiles.
 
@@ -1402,7 +1403,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: CreateCustomerRequest | CreateCustomerRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCustomerResponse, RawError]:
         """Creates a new customer for a business.
 
@@ -1438,7 +1439,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         customer_id: str,
         body: CreateCustomerCardRequest | CreateCustomerCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateCustomerCardResponse, RawError]:
         """Adds a card on file to an existing customer.
 
@@ -1467,7 +1468,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def delete_customer(
-        self, customer_id: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCustomerResponse, RawError]:
         """Deletes a customer profile from a business.
 
@@ -1499,7 +1500,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def delete_customer_card(
-        self, customer_id: str, card_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, card_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteCustomerCardResponse, RawError]:
         """Removes a card on file from a customer.
 
@@ -1530,7 +1531,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sort_field: CustomerSortFieldOrStr | None = None,
         sort_order: SortOrderOrStr | None = None,
         count: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCustomersResponse, RawError]:
         """Lists customer profiles associated with a Square account.
 
@@ -1573,7 +1574,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def remove_group_from_customer(
-        self, customer_id: str, group_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, group_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RemoveGroupFromCustomerResponse, RawError]:
         """Removes a group membership from a customer.
 
@@ -1600,7 +1601,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_customer(
-        self, customer_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, customer_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCustomerResponse, RawError]:
         """Returns details for a single customer.
 
@@ -1625,7 +1626,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: SearchCustomersRequest | SearchCustomersRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchCustomersResponse, RawError]:
         """Searches the customer profiles associated with a Square account using one or more supported query filters.
 
@@ -1660,7 +1661,7 @@ class AsyncCustomersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         customer_id: str,
         body: UpdateCustomerRequest | UpdateCustomerRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateCustomerResponse, RawError]:
         """Updates a customer profile. This endpoint supports sparse updates, so only new or changed fields are required
         in the request. To add or update a field, specify the new value. To remove a field, specify ``null``.

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -353,7 +354,7 @@ class AsyncTerminal:
         self._with_raw_response = AsyncTerminalWithRawResponse(client, server, auth)
 
     async def cancel_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelTerminalActionResponse:
         """Cancels a Terminal action request if the status of the request permits it.
 
@@ -370,7 +371,7 @@ class AsyncTerminal:
         return unwrap(await self._with_raw_response.cancel_terminal_action(action_id, request_options=request_options))
 
     async def cancel_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelTerminalCheckoutResponse:
         """Cancels a Terminal checkout request if the status of the request permits it.
 
@@ -389,7 +390,7 @@ class AsyncTerminal:
         )
 
     async def cancel_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelTerminalRefundResponse:
         """Cancels an Interac Terminal refund request by refund request ID if the status of the request permits it.
 
@@ -411,7 +412,7 @@ class AsyncTerminal:
         self,
         body: CreateTerminalActionRequest | CreateTerminalActionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTerminalActionResponse:
         """Creates a Terminal action request and sends it to the specified device.
 
@@ -432,7 +433,7 @@ class AsyncTerminal:
         self,
         body: CreateTerminalCheckoutRequest | CreateTerminalCheckoutRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTerminalCheckoutResponse:
         """Creates a Terminal checkout request and sends it to the specified device to take a payment for the requested
         amount.
@@ -454,7 +455,7 @@ class AsyncTerminal:
         self,
         body: CreateTerminalRefundRequest | CreateTerminalRefundRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTerminalRefundResponse:
         """Creates a request to refund an Interac payment completed on a Square Terminal. Refunds for Interac payments
         on a Square Terminal are supported only for Interac debit cards in Canada. Other refunds for Terminal payments
@@ -474,7 +475,7 @@ class AsyncTerminal:
         return unwrap(await self._with_raw_response.create_terminal_refund(body, request_options=request_options))
 
     async def dismiss_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DismissTerminalActionResponse:
         """Dismisses a Terminal action request if the status and type of the request permits it.
 
@@ -495,7 +496,7 @@ class AsyncTerminal:
         return unwrap(await self._with_raw_response.dismiss_terminal_action(action_id, request_options=request_options))
 
     async def dismiss_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DismissTerminalCheckoutResponse:
         """Dismisses a Terminal checkout request if the status and type of the request permits it.
 
@@ -514,7 +515,7 @@ class AsyncTerminal:
         )
 
     async def dismiss_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DismissTerminalRefundResponse:
         """Dismisses a Terminal refund request if the status and type of the request permits it.
 
@@ -533,7 +534,7 @@ class AsyncTerminal:
         )
 
     async def get_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetTerminalActionResponse:
         """Retrieves a Terminal action request by ``action_id``. Terminal action requests are available for 30 days.
 
@@ -550,7 +551,7 @@ class AsyncTerminal:
         return unwrap(await self._with_raw_response.get_terminal_action(action_id, request_options=request_options))
 
     async def get_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetTerminalCheckoutResponse:
         """Retrieves a Terminal checkout request by ``checkout_id``. Terminal checkout requests are available for 30
         days.
@@ -568,7 +569,7 @@ class AsyncTerminal:
         return unwrap(await self._with_raw_response.get_terminal_checkout(checkout_id, request_options=request_options))
 
     async def get_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetTerminalRefundResponse:
         """Retrieves an Interac Terminal refund object by ID. Terminal refund objects are available for 30 days.
 
@@ -590,7 +591,7 @@ class AsyncTerminal:
         self,
         body: SearchTerminalActionsRequest | SearchTerminalActionsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTerminalActionsResponse:
         """Retrieves a filtered list of Terminal action requests created by the account making the request. Terminal
         action requests are available for 30 days.
@@ -612,7 +613,7 @@ class AsyncTerminal:
         self,
         body: SearchTerminalCheckoutsRequest | SearchTerminalCheckoutsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTerminalCheckoutsResponse:
         """Returns a filtered list of Terminal checkout requests created by the application making the request. Only
         Terminal checkout requests created for the merchant scoped to the OAuth token are returned. Terminal checkout
@@ -635,7 +636,7 @@ class AsyncTerminal:
         self,
         body: SearchTerminalRefundsRequest | SearchTerminalRefundsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTerminalRefundsResponse:
         """Retrieves a filtered list of Interac Terminal refund requests created by the seller making the request.
         Terminal refund requests are available for 30 days.
@@ -1040,7 +1041,7 @@ class TerminalWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelTerminalActionResponse, RawError]:
         """Cancels a Terminal action request if the status of the request permits it.
 
@@ -1063,7 +1064,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def cancel_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelTerminalCheckoutResponse, RawError]:
         """Cancels a Terminal checkout request if the status of the request permits it.
 
@@ -1086,7 +1087,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def cancel_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelTerminalRefundResponse, RawError]:
         """Cancels an Interac Terminal refund request by refund request ID if the status of the request permits it.
 
@@ -1112,7 +1113,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreateTerminalActionRequest | CreateTerminalActionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTerminalActionResponse, RawError]:
         """Creates a Terminal action request and sends it to the specified device.
 
@@ -1139,7 +1140,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreateTerminalCheckoutRequest | CreateTerminalCheckoutRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTerminalCheckoutResponse, RawError]:
         """Creates a Terminal checkout request and sends it to the specified device to take a payment for the requested
         amount.
@@ -1167,7 +1168,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreateTerminalRefundRequest | CreateTerminalRefundRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTerminalRefundResponse, RawError]:
         """Creates a request to refund an Interac payment completed on a Square Terminal. Refunds for Interac payments
         on a Square Terminal are supported only for Interac debit cards in Canada. Other refunds for Terminal payments
@@ -1193,7 +1194,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def dismiss_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DismissTerminalActionResponse, RawError]:
         """Dismisses a Terminal action request if the status and type of the request permits it.
 
@@ -1220,7 +1221,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def dismiss_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DismissTerminalCheckoutResponse, RawError]:
         """Dismisses a Terminal checkout request if the status and type of the request permits it.
 
@@ -1243,7 +1244,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def dismiss_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DismissTerminalRefundResponse, RawError]:
         """Dismisses a Terminal refund request if the status and type of the request permits it.
 
@@ -1266,7 +1267,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_terminal_action(
-        self, action_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, action_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetTerminalActionResponse, RawError]:
         """Retrieves a Terminal action request by ``action_id``. Terminal action requests are available for 30 days.
 
@@ -1288,7 +1289,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_terminal_checkout(
-        self, checkout_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, checkout_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetTerminalCheckoutResponse, RawError]:
         """Retrieves a Terminal checkout request by ``checkout_id``. Terminal checkout requests are available for 30
         days.
@@ -1311,7 +1312,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_terminal_refund(
-        self, terminal_refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, terminal_refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetTerminalRefundResponse, RawError]:
         """Retrieves an Interac Terminal refund object by ID. Terminal refund objects are available for 30 days.
 
@@ -1336,7 +1337,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: SearchTerminalActionsRequest | SearchTerminalActionsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTerminalActionsResponse, RawError]:
         """Retrieves a filtered list of Terminal action requests created by the account making the request. Terminal
         action requests are available for 30 days.
@@ -1364,7 +1365,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: SearchTerminalCheckoutsRequest | SearchTerminalCheckoutsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTerminalCheckoutsResponse, RawError]:
         """Returns a filtered list of Terminal checkout requests created by the application making the request. Only
         Terminal checkout requests created for the merchant scoped to the OAuth token are returned. Terminal checkout
@@ -1393,7 +1394,7 @@ class AsyncTerminalWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: SearchTerminalRefundsRequest | SearchTerminalRefundsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTerminalRefundsResponse, RawError]:
         """Retrieves a filtered list of Interac Terminal refund requests created by the seller making the request.
         Terminal refund requests are available for 30 days.

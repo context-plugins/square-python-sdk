@@ -5,7 +5,7 @@ from typing_extensions import TypedDict
 from ..core import SdkBaseModel
 
 
-class RetrieveGiftCardFromGanrequest(SdkBaseModel):
+class RetrieveGiftCardFromGanRequest(SdkBaseModel):
     """A request to retrieve gift cards by their GANs."""
 
     gan: str
@@ -13,5 +13,5 @@ class RetrieveGiftCardFromGanrequest(SdkBaseModel):
     account for third-party GANs that have been imported. Square-issued gift cards have 16-digit GANs."""
 
 
-class RetrieveGiftCardFromGanrequestDict(TypedDict):
+class RetrieveGiftCardFromGanRequestDict(TypedDict):
     gan: str

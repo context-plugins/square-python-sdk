@@ -171,7 +171,7 @@ from .gift_card_activity_deactivate_reason import (
 from .gift_card_activity_redeem_status import GiftCardActivityRedeemStatus, GiftCardActivityRedeemStatusOrStr
 from .gift_card_activity_type import GiftCardActivityType, GiftCardActivityTypeOrStr
 from .gift_card_activity_unblock_reason import GiftCardActivityUnblockReason, GiftCardActivityUnblockReasonOrStr
-from .gift_card_gansource import GiftCardGansource, GiftCardGansourceOrStr
+from .gift_card_gan_source import GiftCardGanSource, GiftCardGanSourceOrStr
 from .gift_card_status import GiftCardStatus, GiftCardStatusOrStr
 from .gift_card_type import GiftCardType, GiftCardTypeOrStr
 from .inventory_adjustment_reason_direction import (
@@ -519,8 +519,8 @@ __all__ = [
     "GiftCardActivityTypeOrStr",
     "GiftCardActivityUnblockReason",
     "GiftCardActivityUnblockReasonOrStr",
-    "GiftCardGansource",
-    "GiftCardGansourceOrStr",
+    "GiftCardGanSource",
+    "GiftCardGanSourceOrStr",
     "GiftCardStatus",
     "GiftCardStatusOrStr",
     "GiftCardType",

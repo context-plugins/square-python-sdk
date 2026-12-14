@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -453,7 +454,7 @@ class AsyncOrderCustomAttributes:
         self,
         body: BulkDeleteOrderCustomAttributesRequest | BulkDeleteOrderCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkDeleteOrderCustomAttributesResponse:
         """Deletes order `custom attributes <entity:CustomAttribute>`__ as a bulk operation.
 
@@ -489,7 +490,7 @@ class AsyncOrderCustomAttributes:
         self,
         body: BulkUpsertOrderCustomAttributesRequest | BulkUpsertOrderCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpsertOrderCustomAttributesResponse:
         """Creates or updates order `custom attributes <entity:CustomAttribute>`__ as a bulk operation.
 
@@ -525,7 +526,7 @@ class AsyncOrderCustomAttributes:
         self,
         body: CreateOrderCustomAttributeDefinitionRequest | CreateOrderCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateOrderCustomAttributeDefinitionResponse:
         """Creates an order-related custom attribute definition. Use this endpoint to define a custom attribute that can
         be associated with orders.
@@ -551,7 +552,7 @@ class AsyncOrderCustomAttributes:
         )
 
     async def delete_order_custom_attribute(
-        self, order_id: str, custom_attribute_key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, order_id: str, custom_attribute_key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteOrderCustomAttributeResponse:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -578,7 +579,7 @@ class AsyncOrderCustomAttributes:
         )
 
     async def delete_order_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteOrderCustomAttributeDefinitionResponse:
         """Deletes an order-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -605,7 +606,7 @@ class AsyncOrderCustomAttributes:
         visibility_filter: VisibilityFilterOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListOrderCustomAttributeDefinitionsResponse:
         """Lists the order-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to a
         Square seller account.
@@ -647,7 +648,7 @@ class AsyncOrderCustomAttributes:
         cursor: str | None = None,
         limit: int | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListOrderCustomAttributesResponse:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with an order.
 
@@ -699,7 +700,7 @@ class AsyncOrderCustomAttributes:
         *,
         version: int | None = None,
         with_definition: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveOrderCustomAttributeResponse:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with an order.
 
@@ -740,7 +741,7 @@ class AsyncOrderCustomAttributes:
         )
 
     async def retrieve_order_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveOrderCustomAttributeDefinitionResponse:
         """Retrieves an order-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -773,7 +774,7 @@ class AsyncOrderCustomAttributes:
         key: str,
         body: UpdateOrderCustomAttributeDefinitionRequest | UpdateOrderCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateOrderCustomAttributeDefinitionResponse:
         """Updates an order-related custom attribute definition for a Square seller account.
 
@@ -804,7 +805,7 @@ class AsyncOrderCustomAttributes:
         custom_attribute_key: str,
         body: UpsertOrderCustomAttributeRequest | UpsertOrderCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertOrderCustomAttributeResponse:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for an order.
 
@@ -1150,7 +1151,8 @@ class OrderCustomAttributesWithRawResponse(SecuredRawResponse[RawClient, Server,
             url_template=self._server.default("/v2/orders/{order_id}/custom-attributes/{custom_attribute_key}"),
             path_params=[param[str]("order_id", order_id), param[str]("custom_attribute_key", custom_attribute_key)],
             query_params=[
-                param[int | None]("version", version), param[bool | None]("with_definition", with_definition)
+                param[int | None]("version", version),
+                param[bool | None]("with_definition", with_definition),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=json_decoder[RetrieveOrderCustomAttributeResponse],
@@ -1272,7 +1274,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         self,
         body: BulkDeleteOrderCustomAttributesRequest | BulkDeleteOrderCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkDeleteOrderCustomAttributesResponse, RawError]:
         """Deletes order `custom attributes <entity:CustomAttribute>`__ as a bulk operation.
 
@@ -1312,7 +1314,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         self,
         body: BulkUpsertOrderCustomAttributesRequest | BulkUpsertOrderCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpsertOrderCustomAttributesResponse, RawError]:
         """Creates or updates order `custom attributes <entity:CustomAttribute>`__ as a bulk operation.
 
@@ -1352,7 +1354,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         self,
         body: CreateOrderCustomAttributeDefinitionRequest | CreateOrderCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateOrderCustomAttributeDefinitionResponse, RawError]:
         """Creates an order-related custom attribute definition. Use this endpoint to define a custom attribute that can
         be associated with orders.
@@ -1382,7 +1384,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def delete_order_custom_attribute(
-        self, order_id: str, custom_attribute_key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, order_id: str, custom_attribute_key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteOrderCustomAttributeResponse, RawError]:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a customer profile.
 
@@ -1411,7 +1413,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def delete_order_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteOrderCustomAttributeDefinitionResponse, RawError]:
         """Deletes an order-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -1442,7 +1444,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         visibility_filter: VisibilityFilterOrStr | None = None,
         cursor: str | None = None,
         limit: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListOrderCustomAttributeDefinitionsResponse, RawError]:
         """Lists the order-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to a
         Square seller account.
@@ -1489,7 +1491,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         cursor: str | None = None,
         limit: int | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListOrderCustomAttributesResponse, RawError]:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with an order.
 
@@ -1543,7 +1545,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         *,
         version: int | None = None,
         with_definition: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveOrderCustomAttributeResponse, RawError]:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with an order.
 
@@ -1575,7 +1577,8 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
             url_template=self._server.default("/v2/orders/{order_id}/custom-attributes/{custom_attribute_key}"),
             path_params=[param[str]("order_id", order_id), param[str]("custom_attribute_key", custom_attribute_key)],
             query_params=[
-                param[int | None]("version", version), param[bool | None]("with_definition", with_definition)
+                param[int | None]("version", version),
+                param[bool | None]("with_definition", with_definition),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=async_json_decoder[RetrieveOrderCustomAttributeResponse],
@@ -1584,7 +1587,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         )
 
     async def retrieve_order_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveOrderCustomAttributeDefinitionResponse, RawError]:
         """Retrieves an order-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account.
@@ -1619,7 +1622,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         key: str,
         body: UpdateOrderCustomAttributeDefinitionRequest | UpdateOrderCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateOrderCustomAttributeDefinitionResponse, RawError]:
         """Updates an order-related custom attribute definition for a Square seller account.
 
@@ -1655,7 +1658,7 @@ class AsyncOrderCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawClien
         custom_attribute_key: str,
         body: UpsertOrderCustomAttributeRequest | UpsertOrderCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertOrderCustomAttributeResponse, RawError]:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for an order.
 

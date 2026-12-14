@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -158,7 +159,7 @@ class AsyncRefunds:
         self._with_raw_response = AsyncRefundsWithRawResponse(client, server, auth)
 
     async def get_payment_refund(
-        self, refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetPaymentRefundResponse:
         """Retrieves a specific refund using the ``refund_id``.
 
@@ -188,7 +189,7 @@ class AsyncRefunds:
         updated_at_begin_time: str | None = None,
         updated_at_end_time: str | None = None,
         sort_field: ListPaymentRefundsRequestSortFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPaymentRefundsResponse:
         """Retrieves a list of refunds for the account making the request.
 
@@ -257,7 +258,7 @@ class AsyncRefunds:
         self,
         body: RefundPaymentRequest | RefundPaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RefundPaymentResponse:
         """Refunds a payment. You can refund the entire payment amount or a portion of it. You can use this endpoint to
         refund a card payment or record a refund of a cash or external payment. For more information, see `Refund
@@ -417,7 +418,7 @@ class RefundsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
 class AsyncRefundsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_payment_refund(
-        self, refund_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, refund_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetPaymentRefundResponse, RawError]:
         """Retrieves a specific refund using the ``refund_id``.
 
@@ -452,7 +453,7 @@ class AsyncRefundsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         updated_at_begin_time: str | None = None,
         updated_at_end_time: str | None = None,
         sort_field: ListPaymentRefundsRequestSortFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPaymentRefundsResponse, RawError]:
         """Retrieves a list of refunds for the account making the request.
 
@@ -523,7 +524,7 @@ class AsyncRefundsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: RefundPaymentRequest | RefundPaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RefundPaymentResponse, RawError]:
         """Refunds a payment. You can refund the entire payment amount or a portion of it. You can use this endpoint to
         refund a card payment or record a refund of a cash or external payment. For more information, see `Refund

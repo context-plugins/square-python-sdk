@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -76,7 +77,7 @@ class AsyncMerchants:
         self._with_raw_response = AsyncMerchantsWithRawResponse(client, server, auth)
 
     async def list_merchants(
-        self, *, cursor: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, cursor: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ListMerchantsResponse:
         """Provides details about the merchant associated with a given access token.
 
@@ -101,7 +102,7 @@ class AsyncMerchants:
         return unwrap(await self._with_raw_response.list_merchants(cursor=cursor, request_options=request_options))
 
     async def retrieve_merchant(
-        self, merchant_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, merchant_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveMerchantResponse:
         """Retrieves the ``Merchant`` object for the given ``merchant_id``.
 
@@ -180,7 +181,7 @@ class MerchantsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncMerchantsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def list_merchants(
-        self, *, cursor: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, *, cursor: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListMerchantsResponse, RawError]:
         """Provides details about the merchant associated with a given access token.
 
@@ -210,7 +211,7 @@ class AsyncMerchantsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_merchant(
-        self, merchant_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, merchant_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveMerchantResponse, RawError]:
         """Retrieves the ``Merchant`` object for the given ``merchant_id``.
 

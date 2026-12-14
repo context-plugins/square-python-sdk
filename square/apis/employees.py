@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -87,7 +88,7 @@ class AsyncEmployees:
         status: EmployeeStatusOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEmployeesResponse:
         """Send a ``GET`` request.
 
@@ -111,7 +112,7 @@ class AsyncEmployees:
         )
 
     async def retrieve_employee(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveEmployeeResponse:
         """Send a ``GET`` request.
 
@@ -200,7 +201,7 @@ class AsyncEmployeesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         status: EmployeeStatusOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEmployeesResponse, RawError]:
         """Send a ``GET`` request.
 
@@ -230,7 +231,7 @@ class AsyncEmployeesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_employee(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveEmployeeResponse, RawError]:
         """Send a ``GET`` request.
 

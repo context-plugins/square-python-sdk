@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -155,7 +156,7 @@ class AsyncTransactions:
         self._with_raw_response = AsyncTransactionsWithRawResponse(client, server, auth)
 
     async def capture_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CaptureTransactionResponse:
         """Captures a transaction that was created with the `Charge <api-endpoint:Transactions-Charge>`__ endpoint with
         a ``delay_capture`` value of ``true``.
@@ -188,7 +189,7 @@ class AsyncTransactions:
         end_time: str | None = None,
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTransactionsResponse:
         """Lists transactions for a particular location.
 
@@ -230,7 +231,7 @@ class AsyncTransactions:
         )
 
     async def retrieve_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTransactionResponse:
         """Retrieves details for a single transaction.
 
@@ -252,7 +253,7 @@ class AsyncTransactions:
         )
 
     async def void_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> VoidTransactionResponse:
         """Cancels a transaction that was created with the `Charge <api-endpoint:Transactions-Charge>`__ endpoint with a
         ``delay_capture`` value of ``true``.
@@ -414,7 +415,7 @@ class TransactionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
 class AsyncTransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def capture_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CaptureTransactionResponse, RawError]:
         """Captures a transaction that was created with the `Charge <api-endpoint:Transactions-Charge>`__ endpoint with
         a ``delay_capture`` value of ``true``.
@@ -449,7 +450,7 @@ class AsyncTransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         end_time: str | None = None,
         sort_order: SortOrderOrStr | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTransactionsResponse, RawError]:
         """Lists transactions for a particular location.
 
@@ -493,7 +494,7 @@ class AsyncTransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def retrieve_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTransactionResponse, RawError]:
         """Retrieves details for a single transaction.
 
@@ -516,7 +517,7 @@ class AsyncTransactionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def void_transaction(
-        self, location_id: str, transaction_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, transaction_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[VoidTransactionResponse, RawError]:
         """Cancels a transaction that was created with the `Charge <api-endpoint:Transactions-Charge>`__ endpoint with a
         ``delay_capture`` value of ``true``.

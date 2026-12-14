@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -119,7 +120,7 @@ class AsyncSnippets:
         self._with_raw_response = AsyncSnippetsWithRawResponse(client, server, auth)
 
     async def delete_snippet(
-        self, site_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, site_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteSnippetResponse:
         """Removes your snippet from a Square Online site.
 
@@ -143,7 +144,7 @@ class AsyncSnippets:
         return unwrap(await self._with_raw_response.delete_snippet(site_id, request_options=request_options))
 
     async def retrieve_snippet(
-        self, site_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, site_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveSnippetResponse:
         """Retrieves your snippet from a Square Online site. A site can contain snippets from multiple snippet
         applications, but you can retrieve only the snippet that was added by your application.
@@ -172,7 +173,7 @@ class AsyncSnippets:
         site_id: str,
         body: UpsertSnippetRequest | UpsertSnippetRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertSnippetResponse:
         """Adds a snippet to a Square Online site or updates the existing snippet on the site. The snippet code is
         appended to the end of the ``head`` element on every page of the site, except checkout pages. A snippet
@@ -307,7 +308,7 @@ class SnippetsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncSnippetsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_snippet(
-        self, site_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, site_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteSnippetResponse, RawError]:
         """Removes your snippet from a Square Online site.
 
@@ -337,7 +338,7 @@ class AsyncSnippetsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def retrieve_snippet(
-        self, site_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, site_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveSnippetResponse, RawError]:
         """Retrieves your snippet from a Square Online site. A site can contain snippets from multiple snippet
         applications, but you can retrieve only the snippet that was added by your application.
@@ -371,7 +372,7 @@ class AsyncSnippetsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         site_id: str,
         body: UpsertSnippetRequest | UpsertSnippetRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertSnippetResponse, RawError]:
         """Adds a snippet to a Square Online site or updates the existing snippet on the site. The snippet code is
         appended to the end of the ``head`` element on every page of the site, except checkout pages. A snippet

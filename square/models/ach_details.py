@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, OptionalNullable, SdkBaseModel
 
 
-class Achdetails(SdkBaseModel):
+class AchDetails(SdkBaseModel):
     """ACH-specific details about ``BANK_ACCOUNT`` type payments with the ``transfer_type`` of ``ACH``."""
 
     routing_number: OptionalNullable[str] = UNSET
@@ -19,7 +19,7 @@ class Achdetails(SdkBaseModel):
     ``UNKNOWN``."""
 
 
-class AchdetailsDict(TypedDict):
+class AchDetailsDict(TypedDict):
     routing_number: NotRequired[str | None]
     account_number_suffix: NotRequired[str | None]
     account_type: NotRequired[str | None]

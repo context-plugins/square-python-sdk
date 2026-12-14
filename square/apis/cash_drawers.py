@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -133,7 +134,7 @@ class AsyncCashDrawers:
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCashDrawerShiftEventsResponse:
         """Provides a paginated list of events for a single cash drawer shift.
 
@@ -165,7 +166,7 @@ class AsyncCashDrawers:
         end_time: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListCashDrawerShiftsResponse:
         """Provides the details for all of the cash drawer shifts for a location in a date range.
 
@@ -198,7 +199,7 @@ class AsyncCashDrawers:
         )
 
     async def retrieve_cash_drawer_shift(
-        self, shift_id: str, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, shift_id: str, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveCashDrawerShiftResponse:
         """Provides the summary details for a single cash drawer shift. See `ListCashDrawerShiftEvents
         <api-endpoint:CashDrawers-ListCashDrawerShiftEvents>`__ for a list of cash drawer shift events.
@@ -339,7 +340,7 @@ class AsyncCashDrawersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCashDrawerShiftEventsResponse, RawError]:
         """Provides a paginated list of events for a single cash drawer shift.
 
@@ -377,7 +378,7 @@ class AsyncCashDrawersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         end_time: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListCashDrawerShiftsResponse, RawError]:
         """Provides the details for all of the cash drawer shifts for a location in a date range.
 
@@ -412,7 +413,7 @@ class AsyncCashDrawersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def retrieve_cash_drawer_shift(
-        self, shift_id: str, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, shift_id: str, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveCashDrawerShiftResponse, RawError]:
         """Provides the summary details for a single cash drawer shift. See `ListCashDrawerShiftEvents
         <api-endpoint:CashDrawers-ListCashDrawerShiftEvents>`__ for a list of cash drawer shift events.

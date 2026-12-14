@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -559,7 +560,7 @@ class AsyncInventory:
         self,
         body: BatchChangeInventoryRequest | BatchChangeInventoryRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchChangeInventoryResponse:
         """Applies adjustments and counts to the provided item quantities.
 
@@ -583,7 +584,7 @@ class AsyncInventory:
         self,
         body: BatchRetrieveInventoryChangesRequest | BatchRetrieveInventoryChangesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveInventoryChangesResponse:
         """Returns historical physical counts and adjustments based on the provided filter criteria.
 
@@ -611,7 +612,7 @@ class AsyncInventory:
         self,
         body: BatchRetrieveInventoryCountsRequest | BatchRetrieveInventoryCountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveInventoryCountsResponse:
         """Returns current counts for the provided `CatalogObject <entity:CatalogObject>`__s at the requested `Location
         <entity:Location>`__s.
@@ -642,7 +643,7 @@ class AsyncInventory:
         self,
         body: CreateInventoryAdjustmentReasonRequest | CreateInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateInventoryAdjustmentReasonResponse:
         """Creates a custom inventory adjustment reason.
 
@@ -665,7 +666,7 @@ class AsyncInventory:
         self,
         body: DeleteInventoryAdjustmentReasonRequest | DeleteInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DeleteInventoryAdjustmentReasonResponse:
         """Soft deletes a custom inventory adjustment reason.
 
@@ -688,7 +689,7 @@ class AsyncInventory:
         self,
         body: BatchChangeInventoryRequest | BatchChangeInventoryRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchChangeInventoryResponse:
         """Deprecated version of `BatchChangeInventory <api-endpoint:Inventory-BatchChangeInventory>`__ after the
         endpoint URL is updated to conform to the standard convention.
@@ -712,7 +713,7 @@ class AsyncInventory:
         self,
         body: BatchRetrieveInventoryChangesRequest | BatchRetrieveInventoryChangesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveInventoryChangesResponse:
         """Deprecated version of `BatchRetrieveInventoryChanges
         <api-endpoint:Inventory-BatchRetrieveInventoryChanges>`__ after the endpoint URL is updated to conform to the
@@ -739,7 +740,7 @@ class AsyncInventory:
         self,
         body: BatchRetrieveInventoryCountsRequest | BatchRetrieveInventoryCountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BatchRetrieveInventoryCountsResponse:
         """Deprecated version of `BatchRetrieveInventoryCounts <api-endpoint:Inventory-BatchRetrieveInventoryCounts>`__
         after the endpoint URL is updated to conform to the standard convention.
@@ -762,7 +763,7 @@ class AsyncInventory:
         )
 
     async def deprecated_retrieve_inventory_adjustment(
-        self, adjustment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, adjustment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveInventoryAdjustmentResponse:
         """Deprecated version of `RetrieveInventoryAdjustment <api-endpoint:Inventory-RetrieveInventoryAdjustment>`__
         after the endpoint URL is updated to conform to the standard convention.
@@ -784,7 +785,7 @@ class AsyncInventory:
         )
 
     async def deprecated_retrieve_inventory_physical_count(
-        self, physical_count_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, physical_count_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveInventoryPhysicalCountResponse:
         """Deprecated version of `RetrieveInventoryPhysicalCount
         <api-endpoint:Inventory-RetrieveInventoryPhysicalCount>`__ after the endpoint URL is updated to conform to the
@@ -811,7 +812,7 @@ class AsyncInventory:
         *,
         include_deleted: bool | None = False,
         include_system_codes: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListInventoryAdjustmentReasonsResponse:
         """Returns the standard and custom inventory adjustment reasons available to the seller.
 
@@ -841,7 +842,7 @@ class AsyncInventory:
         self,
         body: RestoreInventoryAdjustmentReasonRequest | RestoreInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RestoreInventoryAdjustmentReasonResponse:
         """Restores a soft-deleted custom inventory adjustment reason.
 
@@ -861,7 +862,7 @@ class AsyncInventory:
         )
 
     async def retrieve_inventory_adjustment(
-        self, adjustment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, adjustment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveInventoryAdjustmentResponse:
         """Returns the `InventoryAdjustment <entity:InventoryAdjustment>`__ object with the provided ``adjustment_id``.
 
@@ -883,7 +884,7 @@ class AsyncInventory:
         self,
         body: RetrieveInventoryAdjustmentReasonRequest | RetrieveInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveInventoryAdjustmentReasonResponse:
         """Returns the inventory adjustment reason identified by the provided ``reason_id``. Deleted custom reasons can
         be retrieved by ID.
@@ -909,7 +910,7 @@ class AsyncInventory:
         *,
         location_ids: str | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveInventoryChangesResponse:
         """Returns a set of physical counts and inventory adjustments for the provided `CatalogObject
         <entity:CatalogObject>`__ at the requested `Location <entity:Location>`__s.
@@ -951,7 +952,7 @@ class AsyncInventory:
         *,
         location_ids: str | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveInventoryCountResponse:
         """Retrieves the current calculated stock count for a given `CatalogObject <entity:CatalogObject>`__ at a given
         set of `Location <entity:Location>`__s. Responses are paginated and unsorted. For more sophisticated queries,
@@ -979,7 +980,7 @@ class AsyncInventory:
         )
 
     async def retrieve_inventory_physical_count(
-        self, physical_count_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, physical_count_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveInventoryPhysicalCountResponse:
         """Returns the `InventoryPhysicalCount <entity:InventoryPhysicalCount>`__ object with the provided
         ``physical_count_id``.
@@ -1004,7 +1005,7 @@ class AsyncInventory:
         self,
         body: UpdateInventoryAdjustmentRequest | UpdateInventoryAdjustmentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateInventoryAdjustmentResponse:
         """Applies an update to the provided adjustment.
 
@@ -1027,7 +1028,7 @@ class AsyncInventory:
         self,
         body: UpdateInventoryAdjustmentReasonRequest | UpdateInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateInventoryAdjustmentReasonResponse:
         """Updates a custom inventory adjustment reason.
 
@@ -1611,7 +1612,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchChangeInventoryRequest | BatchChangeInventoryRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchChangeInventoryResponse, RawError]:
         """Applies adjustments and counts to the provided item quantities.
 
@@ -1641,7 +1642,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchRetrieveInventoryChangesRequest | BatchRetrieveInventoryChangesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveInventoryChangesResponse, RawError]:
         """Returns historical physical counts and adjustments based on the provided filter criteria.
 
@@ -1673,7 +1674,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchRetrieveInventoryCountsRequest | BatchRetrieveInventoryCountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveInventoryCountsResponse, RawError]:
         """Returns current counts for the provided `CatalogObject <entity:CatalogObject>`__s at the requested `Location
         <entity:Location>`__s.
@@ -1708,7 +1709,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: CreateInventoryAdjustmentReasonRequest | CreateInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateInventoryAdjustmentReasonResponse, RawError]:
         """Creates a custom inventory adjustment reason.
 
@@ -1735,7 +1736,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: DeleteInventoryAdjustmentReasonRequest | DeleteInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DeleteInventoryAdjustmentReasonResponse, RawError]:
         """Soft deletes a custom inventory adjustment reason.
 
@@ -1762,7 +1763,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchChangeInventoryRequest | BatchChangeInventoryRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchChangeInventoryResponse, RawError]:
         """Deprecated version of `BatchChangeInventory <api-endpoint:Inventory-BatchChangeInventory>`__ after the
         endpoint URL is updated to conform to the standard convention.
@@ -1790,7 +1791,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchRetrieveInventoryChangesRequest | BatchRetrieveInventoryChangesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveInventoryChangesResponse, RawError]:
         """Deprecated version of `BatchRetrieveInventoryChanges
         <api-endpoint:Inventory-BatchRetrieveInventoryChanges>`__ after the endpoint URL is updated to conform to the
@@ -1819,7 +1820,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: BatchRetrieveInventoryCountsRequest | BatchRetrieveInventoryCountsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BatchRetrieveInventoryCountsResponse, RawError]:
         """Deprecated version of `BatchRetrieveInventoryCounts <api-endpoint:Inventory-BatchRetrieveInventoryCounts>`__
         after the endpoint URL is updated to conform to the standard convention.
@@ -1844,7 +1845,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def deprecated_retrieve_inventory_adjustment(
-        self, adjustment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, adjustment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveInventoryAdjustmentResponse, RawError]:
         """Deprecated version of `RetrieveInventoryAdjustment <api-endpoint:Inventory-RetrieveInventoryAdjustment>`__
         after the endpoint URL is updated to conform to the standard convention.
@@ -1867,7 +1868,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def deprecated_retrieve_inventory_physical_count(
-        self, physical_count_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, physical_count_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveInventoryPhysicalCountResponse, RawError]:
         """Deprecated version of `RetrieveInventoryPhysicalCount
         <api-endpoint:Inventory-RetrieveInventoryPhysicalCount>`__ after the endpoint URL is updated to conform to the
@@ -1895,7 +1896,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         include_deleted: bool | None = False,
         include_system_codes: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListInventoryAdjustmentReasonsResponse, RawError]:
         """Returns the standard and custom inventory adjustment reasons available to the seller.
 
@@ -1927,7 +1928,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: RestoreInventoryAdjustmentReasonRequest | RestoreInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RestoreInventoryAdjustmentReasonResponse, RawError]:
         """Restores a soft-deleted custom inventory adjustment reason.
 
@@ -1951,7 +1952,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_inventory_adjustment(
-        self, adjustment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, adjustment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveInventoryAdjustmentResponse, RawError]:
         """Returns the `InventoryAdjustment <entity:InventoryAdjustment>`__ object with the provided ``adjustment_id``.
 
@@ -1976,7 +1977,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: RetrieveInventoryAdjustmentReasonRequest | RetrieveInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveInventoryAdjustmentReasonResponse, RawError]:
         """Returns the inventory adjustment reason identified by the provided ``reason_id``. Deleted custom reasons can
         be retrieved by ID.
@@ -2008,7 +2009,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         location_ids: str | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveInventoryChangesResponse, RawError]:
         """Returns a set of physical counts and inventory adjustments for the provided `CatalogObject
         <entity:CatalogObject>`__ at the requested `Location <entity:Location>`__s.
@@ -2052,7 +2053,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         location_ids: str | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveInventoryCountResponse, RawError]:
         """Retrieves the current calculated stock count for a given `CatalogObject <entity:CatalogObject>`__ at a given
         set of `Location <entity:Location>`__s. Responses are paginated and unsorted. For more sophisticated queries,
@@ -2082,7 +2083,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_inventory_physical_count(
-        self, physical_count_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, physical_count_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveInventoryPhysicalCountResponse, RawError]:
         """Returns the `InventoryPhysicalCount <entity:InventoryPhysicalCount>`__ object with the provided
         ``physical_count_id``.
@@ -2108,7 +2109,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: UpdateInventoryAdjustmentRequest | UpdateInventoryAdjustmentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateInventoryAdjustmentResponse, RawError]:
         """Applies an update to the provided adjustment.
 
@@ -2137,7 +2138,7 @@ class AsyncInventoryWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: UpdateInventoryAdjustmentReasonRequest | UpdateInventoryAdjustmentReasonRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateInventoryAdjustmentReasonResponse, RawError]:
         """Updates a custom inventory adjustment reason.
 

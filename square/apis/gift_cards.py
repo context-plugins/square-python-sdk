@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -22,11 +23,11 @@ from ..models.create_gift_card_response import CreateGiftCardResponse
 from ..models.link_customer_to_gift_card_request import LinkCustomerToGiftCardRequest, LinkCustomerToGiftCardRequestDict
 from ..models.link_customer_to_gift_card_response import LinkCustomerToGiftCardResponse
 from ..models.list_gift_cards_response import ListGiftCardsResponse
-from ..models.retrieve_gift_card_from_ganrequest import (
-    RetrieveGiftCardFromGanrequest,
-    RetrieveGiftCardFromGanrequestDict,
+from ..models.retrieve_gift_card_from_gan_request import (
+    RetrieveGiftCardFromGanRequest,
+    RetrieveGiftCardFromGanRequestDict,
 )
-from ..models.retrieve_gift_card_from_ganresponse import RetrieveGiftCardFromGanresponse
+from ..models.retrieve_gift_card_from_gan_response import RetrieveGiftCardFromGanResponse
 from ..models.retrieve_gift_card_from_nonce_request import (
     RetrieveGiftCardFromNonceRequest,
     RetrieveGiftCardFromNonceRequestDict,
@@ -160,10 +161,10 @@ class GiftCards:
 
     def retrieve_gift_card_from_gan(
         self,
-        body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict,
+        body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> RetrieveGiftCardFromGanresponse:
+    ) -> RetrieveGiftCardFromGanResponse:
         """Retrieves a gift card using the gift card account number (GAN).
 
         Args:
@@ -238,7 +239,7 @@ class AsyncGiftCards:
         self,
         body: CreateGiftCardRequest | CreateGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateGiftCardResponse:
         """Creates a digital gift card or registers a physical (plastic) gift card. The resulting gift card has a
         ``PENDING`` state. To activate a gift card so that it can be redeemed for purchases, call
@@ -264,7 +265,7 @@ class AsyncGiftCards:
         gift_card_id: str,
         body: LinkCustomerToGiftCardRequest | LinkCustomerToGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> LinkCustomerToGiftCardResponse:
         """Links a customer to a gift card, which is also referred to as adding a card on file.
 
@@ -294,7 +295,7 @@ class AsyncGiftCards:
         limit: int | None = None,
         cursor: str | None = None,
         customer_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListGiftCardsResponse:
         """Lists all gift cards. You can specify optional filters to retrieve a subset of the gift cards. Results are
         sorted by ``created_at`` in ascending order.
@@ -333,7 +334,7 @@ class AsyncGiftCards:
         )
 
     async def retrieve_gift_card(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveGiftCardResponse:
         """Retrieves a gift card using the gift card ID.
 
@@ -351,10 +352,10 @@ class AsyncGiftCards:
 
     async def retrieve_gift_card_from_gan(
         self,
-        body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict,
+        body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> RetrieveGiftCardFromGanresponse:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> RetrieveGiftCardFromGanResponse:
         """Retrieves a gift card using the gift card account number (GAN).
 
         Args:
@@ -374,7 +375,7 @@ class AsyncGiftCards:
         self,
         body: RetrieveGiftCardFromNonceRequest | RetrieveGiftCardFromNonceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveGiftCardFromNonceResponse:
         """Retrieves a gift card using a secure payment token that represents the gift card.
 
@@ -398,7 +399,7 @@ class AsyncGiftCards:
         gift_card_id: str,
         body: UnlinkCustomerFromGiftCardRequest | UnlinkCustomerFromGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UnlinkCustomerFromGiftCardResponse:
         """Unlinks a customer from a gift card, which is also referred to as removing a card on file.
 
@@ -559,10 +560,10 @@ class GiftCardsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
     def retrieve_gift_card_from_gan(
         self,
-        body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict,
+        body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[RetrieveGiftCardFromGanresponse, RawError]:
+    ) -> ApiResult[RetrieveGiftCardFromGanResponse, RawError]:
         """Retrieves a gift card using the gift card account number (GAN).
 
         Args:
@@ -577,9 +578,9 @@ class GiftCardsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="POST",
             url_template=self._server.default("/v2/gift-cards/from-gan"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict](body),
+            body=json_body[RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict](body),
             auth_scheme=self._auth.oauth2,
-            decoder=json_decoder[RetrieveGiftCardFromGanresponse],
+            decoder=json_decoder[RetrieveGiftCardFromGanResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -647,7 +648,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: CreateGiftCardRequest | CreateGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateGiftCardResponse, RawError]:
         """Creates a digital gift card or registers a physical (plastic) gift card. The resulting gift card has a
         ``PENDING`` state. To activate a gift card so that it can be redeemed for purchases, call
@@ -679,7 +680,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         gift_card_id: str,
         body: LinkCustomerToGiftCardRequest | LinkCustomerToGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[LinkCustomerToGiftCardResponse, RawError]:
         """Links a customer to a gift card, which is also referred to as adding a card on file.
 
@@ -712,7 +713,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         limit: int | None = None,
         cursor: str | None = None,
         customer_id: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListGiftCardsResponse, RawError]:
         """Lists all gift cards. You can specify optional filters to retrieve a subset of the gift cards. Results are
         sorted by ``created_at`` in ascending order.
@@ -753,7 +754,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_gift_card(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveGiftCardResponse, RawError]:
         """Retrieves a gift card using the gift card ID.
 
@@ -776,10 +777,10 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
 
     async def retrieve_gift_card_from_gan(
         self,
-        body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict,
+        body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[RetrieveGiftCardFromGanresponse, RawError]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[RetrieveGiftCardFromGanResponse, RawError]:
         """Retrieves a gift card using the gift card account number (GAN).
 
         Args:
@@ -794,9 +795,9 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="POST",
             url_template=self._server.default("/v2/gift-cards/from-gan"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict](body),
+            body=json_body[RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict](body),
             auth_scheme=self._auth.oauth2,
-            decoder=async_json_decoder[RetrieveGiftCardFromGanresponse],
+            decoder=async_json_decoder[RetrieveGiftCardFromGanResponse],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -805,7 +806,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: RetrieveGiftCardFromNonceRequest | RetrieveGiftCardFromNonceRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveGiftCardFromNonceResponse, RawError]:
         """Retrieves a gift card using a secure payment token that represents the gift card.
 
@@ -833,7 +834,7 @@ class AsyncGiftCardsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         gift_card_id: str,
         body: UnlinkCustomerFromGiftCardRequest | UnlinkCustomerFromGiftCardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UnlinkCustomerFromGiftCardResponse, RawError]:
         """Unlinks a customer from a gift card, which is also referred to as removing a card on file.
 

@@ -514,7 +514,7 @@ try:
     response = client.booking_custom_attributes.bulk_delete_booking_custom_attributes(
         BulkDeleteBookingCustomAttributesRequest(
             values={
-                "key": BookingCustomAttributeDeleteRequest(booking_id="some example string", key="some example string")
+                "key": BookingCustomAttributeDeleteRequest(booking_id="some example string", key="some example string"),
             },
         ),
     )
@@ -530,7 +530,7 @@ try:
     response = await async_client.booking_custom_attributes.bulk_delete_booking_custom_attributes(
         BulkDeleteBookingCustomAttributesRequest(
             values={
-                "key": BookingCustomAttributeDeleteRequest(booking_id="some example string", key="some example string")
+                "key": BookingCustomAttributeDeleteRequest(booking_id="some example string", key="some example string"),
             },
         ),
     )
@@ -3222,7 +3222,7 @@ try:
         BatchUpsertCatalogObjectsRequest(
             idempotency_key="some example string",
             batches=[
-                CatalogObjectBatch(objects=[CatalogObject(type_=CatalogObjectType.ITEM, id="some example string")])
+                CatalogObjectBatch(objects=[CatalogObject(type_=CatalogObjectType.ITEM, id="some example string")]),
             ],
         ),
     )
@@ -3239,7 +3239,7 @@ try:
         BatchUpsertCatalogObjectsRequest(
             idempotency_key="some example string",
             batches=[
-                CatalogObjectBatch(objects=[CatalogObject(type_=CatalogObjectType.ITEM, id="some example string")])
+                CatalogObjectBatch(objects=[CatalogObject(type_=CatalogObjectType.ITEM, id="some example string")]),
             ],
         ),
     )
@@ -9759,7 +9759,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict, *, request_options: RequestOptionsOrDict | None = None) -> RetrieveGiftCardFromGanresponse</code></summary>
+<summary><code>def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> RetrieveGiftCardFromGanResponse</code></summary>
 
 <dl>
 <dd>
@@ -9783,8 +9783,8 @@ Retrieves a gift card using the gift card account number (GAN).
 
 ```python
 try:
-    response = client.gift_cards.retrieve_gift_card_from_gan(RetrieveGiftCardFromGanrequest(gan="some example string"))
-    # TODO: Handle 'response' of type RetrieveGiftCardFromGanresponse
+    response = client.gift_cards.retrieve_gift_card_from_gan(RetrieveGiftCardFromGanRequest(gan="some example string"))
+    # TODO: Handle 'response' of type RetrieveGiftCardFromGanResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -9794,9 +9794,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.gift_cards.retrieve_gift_card_from_gan(
-        RetrieveGiftCardFromGanrequest(gan="some example string")
+        RetrieveGiftCardFromGanRequest(gan="some example string")
     )
-    # TODO: Handle 'response' of type RetrieveGiftCardFromGanresponse
+    # TODO: Handle 'response' of type RetrieveGiftCardFromGanResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
 ```
@@ -9811,7 +9811,7 @@ except ApiError as e:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[RetrieveGiftCardFromGanrequest](square/models/retrieve_gift_card_from_ganrequest.py) \| [RetrieveGiftCardFromGanrequestDict](square/models/retrieve_gift_card_from_ganrequest.py)</code> | An object containing the fields to POST for the request.<br><br>See the corresponding object definition for field details. |
+| <code>body</code> | <code>[RetrieveGiftCardFromGanRequest](square/models/retrieve_gift_card_from_gan_request.py) \| [RetrieveGiftCardFromGanRequestDict](square/models/retrieve_gift_card_from_gan_request.py)</code> | An object containing the fields to POST for the request.<br><br>See the corresponding object definition for field details. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](square/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -9822,7 +9822,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[RetrieveGiftCardFromGanresponse](square/models/retrieve_gift_card_from_ganresponse.py)</code> -- Success
+**OnSuccess**: <code>[RetrieveGiftCardFromGanResponse](square/models/retrieve_gift_card_from_gan_response.py)</code> -- Success
 
 **OnError**: <code>[ApiError](square/core/exceptions.py)&#91;[RawError](square/core/results.py)&#93;</code>
 
@@ -18378,9 +18378,9 @@ except ApiError as e:
 
 </details>
 
-## Oauth
+## OAuth
 
-> Source: [Oauth](square/apis/oauth.py)
+> Source: [OAuth](square/apis/o_auth.py)
 
 <details>
 <summary><code>def obtain_token(body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ObtainTokenResponse</code></summary>
@@ -18427,7 +18427,7 @@ Application clients should never interact directly with OAuth tokens.
 
 ```python
 try:
-    response = client.oauth.obtain_token(
+    response = client.o_auth.obtain_token(
         ObtainTokenRequest(client_id="some example string", grant_type="some example string")
     )
     # TODO: Handle 'response' of type ObtainTokenResponse
@@ -18439,7 +18439,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.oauth.obtain_token(
+    response = await async_client.o_auth.obtain_token(
         ObtainTokenRequest(client_id="some example string", grant_type="some example string")
     )
     # TODO: Handle 'response' of type ObtainTokenResponse
@@ -18518,7 +18518,7 @@ If the access token is expired or not a valid access token, the endpoint returns
 
 ```python
 try:
-    response = client.oauth.retrieve_token_status()
+    response = client.o_auth.retrieve_token_status()
     # TODO: Handle 'response' of type RetrieveTokenStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -18528,7 +18528,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.oauth.retrieve_token_status()
+    response = await async_client.o_auth.retrieve_token_status()
     # TODO: Handle 'response' of type RetrieveTokenStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -18604,7 +18604,7 @@ page for your application in the Developer Dashboard.
 
 ```python
 try:
-    response = client.oauth.revoke_token(RevokeTokenRequest())
+    response = client.o_auth.revoke_token(RevokeTokenRequest())
     # TODO: Handle 'response' of type RevokeTokenResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -18614,7 +18614,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.oauth.revoke_token(RevokeTokenRequest())
+    response = await async_client.o_auth.revoke_token(RevokeTokenRequest())
     # TODO: Handle 'response' of type RevokeTokenResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError

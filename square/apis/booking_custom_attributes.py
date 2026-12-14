@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -440,7 +441,7 @@ class AsyncBookingCustomAttributes:
         self,
         body: BulkDeleteBookingCustomAttributesRequest | BulkDeleteBookingCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkDeleteBookingCustomAttributesResponse:
         """Bulk deletes bookings custom attributes.
 
@@ -470,7 +471,7 @@ class AsyncBookingCustomAttributes:
         self,
         body: BulkUpsertBookingCustomAttributesRequest | BulkUpsertBookingCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpsertBookingCustomAttributesResponse:
         """Bulk upserts bookings custom attributes.
 
@@ -500,7 +501,7 @@ class AsyncBookingCustomAttributes:
         self,
         body: CreateBookingCustomAttributeDefinitionRequest | CreateBookingCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateBookingCustomAttributeDefinitionResponse:
         """Creates a bookings custom attribute definition.
 
@@ -529,7 +530,7 @@ class AsyncBookingCustomAttributes:
         )
 
     async def delete_booking_custom_attribute(
-        self, booking_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, booking_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteBookingCustomAttributeResponse:
         """Deletes a bookings custom attribute.
 
@@ -560,7 +561,7 @@ class AsyncBookingCustomAttributes:
         )
 
     async def delete_booking_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteBookingCustomAttributeDefinitionResponse:
         """Deletes a bookings custom attribute definition.
 
@@ -592,7 +593,7 @@ class AsyncBookingCustomAttributes:
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBookingCustomAttributeDefinitionsResponse:
         """Get all bookings custom attribute definitions.
 
@@ -629,7 +630,7 @@ class AsyncBookingCustomAttributes:
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBookingCustomAttributesResponse:
         """Lists a booking's custom attributes.
 
@@ -675,7 +676,7 @@ class AsyncBookingCustomAttributes:
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveBookingCustomAttributeResponse:
         """Retrieves a bookings custom attribute.
 
@@ -711,7 +712,7 @@ class AsyncBookingCustomAttributes:
         )
 
     async def retrieve_booking_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveBookingCustomAttributeDefinitionResponse:
         """Retrieves a bookings custom attribute definition.
 
@@ -745,7 +746,7 @@ class AsyncBookingCustomAttributes:
         key: str,
         body: UpdateBookingCustomAttributeDefinitionRequest | UpdateBookingCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateBookingCustomAttributeDefinitionResponse:
         """Updates a bookings custom attribute definition.
 
@@ -780,7 +781,7 @@ class AsyncBookingCustomAttributes:
         key: str,
         body: UpsertBookingCustomAttributeRequest | UpsertBookingCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertBookingCustomAttributeResponse:
         """Upserts a bookings custom attribute.
 
@@ -1111,7 +1112,8 @@ class BookingCustomAttributesWithRawResponse(SecuredRawResponse[RawClient, Serve
             url_template=self._server.default("/v2/bookings/{booking_id}/custom-attributes/{key}"),
             path_params=[param[str]("booking_id", booking_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=json_decoder[RetrieveBookingCustomAttributeResponse],
@@ -1237,7 +1239,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         self,
         body: BulkDeleteBookingCustomAttributesRequest | BulkDeleteBookingCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkDeleteBookingCustomAttributesResponse, RawError]:
         """Bulk deletes bookings custom attributes.
 
@@ -1273,7 +1275,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         self,
         body: BulkUpsertBookingCustomAttributesRequest | BulkUpsertBookingCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpsertBookingCustomAttributesResponse, RawError]:
         """Bulk upserts bookings custom attributes.
 
@@ -1309,7 +1311,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         self,
         body: CreateBookingCustomAttributeDefinitionRequest | CreateBookingCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateBookingCustomAttributeDefinitionResponse, RawError]:
         """Creates a bookings custom attribute definition.
 
@@ -1342,7 +1344,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def delete_booking_custom_attribute(
-        self, booking_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, booking_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteBookingCustomAttributeResponse, RawError]:
         """Deletes a bookings custom attribute.
 
@@ -1375,7 +1377,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def delete_booking_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteBookingCustomAttributeDefinitionResponse, RawError]:
         """Deletes a bookings custom attribute definition.
 
@@ -1409,7 +1411,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBookingCustomAttributeDefinitionsResponse, RawError]:
         """Get all bookings custom attribute definitions.
 
@@ -1447,7 +1449,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBookingCustomAttributesResponse, RawError]:
         """Lists a booking's custom attributes.
 
@@ -1495,7 +1497,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveBookingCustomAttributeResponse, RawError]:
         """Retrieves a bookings custom attribute.
 
@@ -1526,7 +1528,8 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
             url_template=self._server.default("/v2/bookings/{booking_id}/custom-attributes/{key}"),
             path_params=[param[str]("booking_id", booking_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=async_json_decoder[RetrieveBookingCustomAttributeResponse],
@@ -1535,7 +1538,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         )
 
     async def retrieve_booking_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveBookingCustomAttributeDefinitionResponse, RawError]:
         """Retrieves a bookings custom attribute definition.
 
@@ -1571,7 +1574,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         key: str,
         body: UpdateBookingCustomAttributeDefinitionRequest | UpdateBookingCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateBookingCustomAttributeDefinitionResponse, RawError]:
         """Updates a bookings custom attribute definition.
 
@@ -1611,7 +1614,7 @@ class AsyncBookingCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCli
         key: str,
         body: UpsertBookingCustomAttributeRequest | UpsertBookingCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertBookingCustomAttributeResponse, RawError]:
         """Upserts a bookings custom attribute.
 

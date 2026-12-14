@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -744,7 +745,7 @@ class AsyncLabor:
         self,
         body: BulkPublishScheduledShiftsRequest | BulkPublishScheduledShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkPublishScheduledShiftsResponse:
         """Publishes 1 - 100 scheduled shifts. This endpoint takes a map of individual publish requests and returns a
         map of responses. When a scheduled shift is published, Square keeps the ``draft_shift_details`` field as is and
@@ -772,7 +773,7 @@ class AsyncLabor:
         self,
         body: CreateBreakTypeRequest | CreateBreakTypeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateBreakTypeResponse:
         """Creates a new ``BreakType``.
 
@@ -804,7 +805,7 @@ class AsyncLabor:
         self,
         body: CreateScheduledShiftRequest | CreateScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateScheduledShiftResponse:
         """Creates a scheduled shift by providing draft shift details such as job ID, team member assignment, and start
         and end times.
@@ -829,7 +830,10 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.create_scheduled_shift(body, request_options=request_options))
 
     async def create_shift(
-        self, body: CreateShiftRequest | CreateShiftRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateShiftRequest | CreateShiftRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateShiftResponse:
         """Creates a new ``Shift``.
 
@@ -865,7 +869,7 @@ class AsyncLabor:
         self,
         body: CreateTimecardRequest | CreateTimecardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateTimecardResponse:
         """Creates a new ``Timecard``.
 
@@ -898,7 +902,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.create_timecard(body, request_options=request_options))
 
     async def delete_break_type(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteBreakTypeResponse:
         """Deletes an existing ``BreakType``.
 
@@ -917,7 +921,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.delete_break_type(id_, request_options=request_options))
 
     async def delete_shift(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteShiftResponse:
         """Deletes a ``Shift``.
 
@@ -934,7 +938,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.delete_shift(id_, request_options=request_options))
 
     async def delete_timecard(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteTimecardResponse:
         """Deletes a ``Timecard``.
 
@@ -951,7 +955,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.delete_timecard(id_, request_options=request_options))
 
     async def get_break_type(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetBreakTypeResponse:
         """Returns a single ``BreakType`` specified by ``id``.
 
@@ -968,7 +972,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.get_break_type(id_, request_options=request_options))
 
     async def get_employee_wage(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetEmployeeWageResponse:
         """Returns a single ``EmployeeWage`` specified by ``id``.
 
@@ -984,7 +988,9 @@ class AsyncLabor:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.get_employee_wage(id_, request_options=request_options))
 
-    async def get_shift(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> GetShiftResponse:
+    async def get_shift(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> GetShiftResponse:
         """Returns a single ``Shift`` specified by ``id``.
 
         Args:
@@ -1000,7 +1006,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.get_shift(id_, request_options=request_options))
 
     async def get_team_member_wage(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetTeamMemberWageResponse:
         """Returns a single ``TeamMemberWage`` specified by ``id``.
 
@@ -1022,7 +1028,7 @@ class AsyncLabor:
         location_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListBreakTypesResponse:
         """Returns a paginated list of ``BreakType`` instances for a business.
 
@@ -1052,7 +1058,7 @@ class AsyncLabor:
         employee_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListEmployeeWagesResponse:
         """Returns a paginated list of ``EmployeeWage`` instances for a business.
 
@@ -1081,7 +1087,7 @@ class AsyncLabor:
         team_member_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListTeamMemberWagesResponse:
         """Returns a paginated list of ``TeamMemberWage`` instances for a business.
 
@@ -1109,7 +1115,7 @@ class AsyncLabor:
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListWorkweekConfigsResponse:
         """Returns a list of ``WorkweekConfig`` instances for a business.
 
@@ -1135,7 +1141,7 @@ class AsyncLabor:
         id_: str,
         body: PublishScheduledShiftRequest | PublishScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PublishScheduledShiftResponse:
         """Publishes a scheduled shift. When a scheduled shift is published, Square keeps the ``draft_shift_details``
         field as is and copies it to the ``published_shift_details`` field.
@@ -1155,7 +1161,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.publish_scheduled_shift(id_, body, request_options=request_options))
 
     async def retrieve_scheduled_shift(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveScheduledShiftResponse:
         """Retrieves a scheduled shift by ID.
 
@@ -1172,7 +1178,7 @@ class AsyncLabor:
         return unwrap(await self._with_raw_response.retrieve_scheduled_shift(id_, request_options=request_options))
 
     async def retrieve_timecard(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveTimecardResponse:
         """Returns a single ``Timecard`` specified by ``id``.
 
@@ -1192,7 +1198,7 @@ class AsyncLabor:
         self,
         body: SearchScheduledShiftsRequest | SearchScheduledShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchScheduledShiftsResponse:
         """Returns a paginated list of scheduled shifts, with optional filter and sort settings. By default, results are
         sorted by ``start_at`` in ascending order.
@@ -1214,7 +1220,7 @@ class AsyncLabor:
         self,
         body: SearchShiftsRequest | SearchShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchShiftsResponse:
         """Returns a paginated list of ``Shift`` records for a business. The list to be returned can be filtered by:
         - Location IDs
@@ -1247,7 +1253,7 @@ class AsyncLabor:
         self,
         body: SearchTimecardsRequest | SearchTimecardsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchTimecardsResponse:
         """Returns a paginated list of ``Timecard`` records for a business. The list to be returned can be filtered by:
         - Location IDs
@@ -1281,7 +1287,7 @@ class AsyncLabor:
         id_: str,
         body: UpdateBreakTypeRequest | UpdateBreakTypeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateBreakTypeResponse:
         """Updates an existing ``BreakType``.
 
@@ -1304,7 +1310,7 @@ class AsyncLabor:
         id_: str,
         body: UpdateScheduledShiftRequest | UpdateScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateScheduledShiftResponse:
         """Updates the draft shift details for a scheduled shift. This endpoint supports sparse updates, so only new,
         changed, or removed fields are required in the request. You must publish the shift to make updates public.
@@ -1335,7 +1341,7 @@ class AsyncLabor:
         id_: str,
         body: UpdateShiftRequest | UpdateShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateShiftResponse:
         """Updates an existing ``Shift``.
 
@@ -1364,7 +1370,7 @@ class AsyncLabor:
         id_: str,
         body: UpdateTimecardRequest | UpdateTimecardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateTimecardResponse:
         """Updates an existing ``Timecard``.
 
@@ -1393,7 +1399,7 @@ class AsyncLabor:
         id_: str,
         body: UpdateWorkweekConfigRequest | UpdateWorkweekConfigRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateWorkweekConfigResponse:
         """Updates a ``WorkweekConfig``.
 
@@ -2248,7 +2254,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: BulkPublishScheduledShiftsRequest | BulkPublishScheduledShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkPublishScheduledShiftsResponse, RawError]:
         """Publishes 1 - 100 scheduled shifts. This endpoint takes a map of individual publish requests and returns a
         map of responses. When a scheduled shift is published, Square keeps the ``draft_shift_details`` field as is and
@@ -2280,7 +2286,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: CreateBreakTypeRequest | CreateBreakTypeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateBreakTypeResponse, RawError]:
         """Creates a new ``BreakType``.
 
@@ -2318,7 +2324,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: CreateScheduledShiftRequest | CreateScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateScheduledShiftResponse, RawError]:
         """Creates a scheduled shift by providing draft shift details such as job ID, team member assignment, and start
         and end times.
@@ -2349,7 +2355,10 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def create_shift(
-        self, body: CreateShiftRequest | CreateShiftRequestDict, *, request_options: RequestOptionsOrDict | None = None
+        self,
+        body: CreateShiftRequest | CreateShiftRequestDict,
+        *,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateShiftResponse, RawError]:
         """Creates a new ``Shift``.
 
@@ -2391,7 +2400,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: CreateTimecardRequest | CreateTimecardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateTimecardResponse, RawError]:
         """Creates a new ``Timecard``.
 
@@ -2430,7 +2439,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def delete_break_type(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteBreakTypeResponse, RawError]:
         """Deletes an existing ``BreakType``.
 
@@ -2455,7 +2464,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def delete_shift(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteShiftResponse, RawError]:
         """Deletes a ``Shift``.
 
@@ -2478,7 +2487,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def delete_timecard(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteTimecardResponse, RawError]:
         """Deletes a ``Timecard``.
 
@@ -2501,7 +2510,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def get_break_type(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetBreakTypeResponse, RawError]:
         """Returns a single ``BreakType`` specified by ``id``.
 
@@ -2523,7 +2532,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def get_employee_wage(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetEmployeeWageResponse, RawError]:
         """Returns a single ``EmployeeWage`` specified by ``id``.
 
@@ -2545,7 +2554,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def get_shift(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetShiftResponse, RawError]:
         """Returns a single ``Shift`` specified by ``id``.
 
@@ -2567,7 +2576,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def get_team_member_wage(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetTeamMemberWageResponse, RawError]:
         """Returns a single ``TeamMemberWage`` specified by ``id``.
 
@@ -2594,7 +2603,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         location_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListBreakTypesResponse, RawError]:
         """Returns a paginated list of ``BreakType`` instances for a business.
 
@@ -2629,7 +2638,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         employee_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListEmployeeWagesResponse, RawError]:
         """Returns a paginated list of ``EmployeeWage`` instances for a business.
 
@@ -2663,7 +2672,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         team_member_id: str | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListTeamMemberWagesResponse, RawError]:
         """Returns a paginated list of ``TeamMemberWage`` instances for a business.
 
@@ -2696,7 +2705,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         *,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListWorkweekConfigsResponse, RawError]:
         """Returns a list of ``WorkweekConfig`` instances for a business.
 
@@ -2723,7 +2732,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: PublishScheduledShiftRequest | PublishScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PublishScheduledShiftResponse, RawError]:
         """Publishes a scheduled shift. When a scheduled shift is published, Square keeps the ``draft_shift_details``
         field as is and copies it to the ``published_shift_details`` field.
@@ -2750,7 +2759,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def retrieve_scheduled_shift(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveScheduledShiftResponse, RawError]:
         """Retrieves a scheduled shift by ID.
 
@@ -2772,7 +2781,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         )
 
     async def retrieve_timecard(
-        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveTimecardResponse, RawError]:
         """Returns a single ``Timecard`` specified by ``id``.
 
@@ -2797,7 +2806,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: SearchScheduledShiftsRequest | SearchScheduledShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchScheduledShiftsResponse, RawError]:
         """Returns a paginated list of scheduled shifts, with optional filter and sort settings. By default, results are
         sorted by ``start_at`` in ascending order.
@@ -2825,7 +2834,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: SearchShiftsRequest | SearchShiftsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchShiftsResponse, RawError]:
         """Returns a paginated list of ``Shift`` records for a business. The list to be returned can be filtered by:
         - Location IDs
@@ -2864,7 +2873,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         body: SearchTimecardsRequest | SearchTimecardsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchTimecardsResponse, RawError]:
         """Returns a paginated list of ``Timecard`` records for a business. The list to be returned can be filtered by:
         - Location IDs
@@ -2904,7 +2913,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: UpdateBreakTypeRequest | UpdateBreakTypeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateBreakTypeResponse, RawError]:
         """Updates an existing ``BreakType``.
 
@@ -2934,7 +2943,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: UpdateScheduledShiftRequest | UpdateScheduledShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateScheduledShiftResponse, RawError]:
         """Updates the draft shift details for a scheduled shift. This endpoint supports sparse updates, so only new,
         changed, or removed fields are required in the request. You must publish the shift to make updates public.
@@ -2972,7 +2981,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: UpdateShiftRequest | UpdateShiftRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateShiftResponse, RawError]:
         """Updates an existing ``Shift``.
 
@@ -3008,7 +3017,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: UpdateTimecardRequest | UpdateTimecardRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateTimecardResponse, RawError]:
         """Updates an existing ``Timecard``.
 
@@ -3044,7 +3053,7 @@ class AsyncLaborWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         id_: str,
         body: UpdateWorkweekConfigRequest | UpdateWorkweekConfigRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateWorkweekConfigResponse, RawError]:
         """Updates a ``WorkweekConfig``.
 

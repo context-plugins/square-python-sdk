@@ -4,6 +4,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -49,7 +50,7 @@ class AsyncSites:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncSitesWithRawResponse(client, server, auth)
 
-    async def list_sites(self, *, request_options: RequestOptionsOrDict | None = None) -> ListSitesResponse:
+    async def list_sites(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> ListSitesResponse:
         """Lists the Square Online sites that belong to a seller. Sites are listed in descending order by the
         ``created_at`` date.
 
@@ -102,7 +103,7 @@ class SitesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncSitesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def list_sites(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListSitesResponse, RawError]:
         """Lists the Square Online sites that belong to a seller. Sites are listed in descending order by the
         ``created_at`` date.

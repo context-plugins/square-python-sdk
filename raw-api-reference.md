@@ -10273,7 +10273,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanrequest | RetrieveGiftCardFromGanrequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RetrieveGiftCardFromGanresponse, RawError]</code></summary>
+<summary><code>def retrieve_gift_card_from_gan(body: RetrieveGiftCardFromGanRequest | RetrieveGiftCardFromGanRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RetrieveGiftCardFromGanResponse, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -10297,11 +10297,11 @@ Retrieves a gift card using the gift card account number (GAN).
 
 ```python
 result = client.gift_cards.with_raw_response.retrieve_gift_card_from_gan(
-    RetrieveGiftCardFromGanrequest(gan="some example string")
+    RetrieveGiftCardFromGanRequest(gan="some example string")
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type RetrieveGiftCardFromGanresponse
+        ...  # TODO: Handle 'payload' of type RetrieveGiftCardFromGanResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -10310,11 +10310,11 @@ match result:
 
 ```python
 result = await async_client.gift_cards.with_raw_response.retrieve_gift_card_from_gan(
-    RetrieveGiftCardFromGanrequest(gan="some example string")
+    RetrieveGiftCardFromGanRequest(gan="some example string")
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type RetrieveGiftCardFromGanresponse
+        ...  # TODO: Handle 'payload' of type RetrieveGiftCardFromGanResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -10329,7 +10329,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[RetrieveGiftCardFromGanrequest](square/models/retrieve_gift_card_from_ganrequest.py) \| [RetrieveGiftCardFromGanrequestDict](square/models/retrieve_gift_card_from_ganrequest.py)</code> | An object containing the fields to POST for the request.<br><br>See the corresponding object definition for field details. |
+| <code>body</code> | <code>[RetrieveGiftCardFromGanRequest](square/models/retrieve_gift_card_from_gan_request.py) \| [RetrieveGiftCardFromGanRequestDict](square/models/retrieve_gift_card_from_gan_request.py)</code> | An object containing the fields to POST for the request.<br><br>See the corresponding object definition for field details. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](square/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -10340,9 +10340,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](square/core/results.py)&#91;[RetrieveGiftCardFromGanresponse](square/models/retrieve_gift_card_from_ganresponse.py), [RawError](square/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](square/core/results.py)&#91;[RetrieveGiftCardFromGanResponse](square/models/retrieve_gift_card_from_gan_response.py), [RawError](square/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[RetrieveGiftCardFromGanresponse](square/models/retrieve_gift_card_from_ganresponse.py)</code> -- Success
+**On `Success`**: `payload` is <code>[RetrieveGiftCardFromGanResponse](square/models/retrieve_gift_card_from_gan_response.py)</code> -- Success
 
 **On `Failure`**: `error` is <code>[RawError](square/core/results.py)</code>
 
@@ -19348,9 +19348,9 @@ match result:
 
 </details>
 
-## Oauth
+## OAuth
 
-> Source: [Oauth](square/apis/oauth.py)
+> Source: [OAuth](square/apis/o_auth.py)
 
 <details>
 <summary><code>def obtain_token(body: ObtainTokenRequest | ObtainTokenRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObtainTokenResponse, RawError]</code></summary>
@@ -19396,7 +19396,7 @@ Application clients should never interact directly with OAuth tokens.
 **Sync**
 
 ```python
-result = client.oauth.with_raw_response.obtain_token(
+result = client.o_auth.with_raw_response.obtain_token(
     ObtainTokenRequest(client_id="some example string", grant_type="some example string")
 )
 match result:
@@ -19409,7 +19409,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.oauth.with_raw_response.obtain_token(
+result = await async_client.o_auth.with_raw_response.obtain_token(
     ObtainTokenRequest(client_id="some example string", grant_type="some example string")
 )
 match result:
@@ -19491,7 +19491,7 @@ If the access token is expired or not a valid access token, the endpoint returns
 **Sync**
 
 ```python
-result = client.oauth.with_raw_response.retrieve_token_status()
+result = client.o_auth.with_raw_response.retrieve_token_status()
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type RetrieveTokenStatusResponse
@@ -19502,7 +19502,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.oauth.with_raw_response.retrieve_token_status()
+result = await async_client.o_auth.with_raw_response.retrieve_token_status()
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type RetrieveTokenStatusResponse
@@ -19581,7 +19581,7 @@ page for your application in the Developer Dashboard.
 **Sync**
 
 ```python
-result = client.oauth.with_raw_response.revoke_token(RevokeTokenRequest())
+result = client.o_auth.with_raw_response.revoke_token(RevokeTokenRequest())
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type RevokeTokenResponse
@@ -19592,7 +19592,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.oauth.with_raw_response.revoke_token(RevokeTokenRequest())
+result = await async_client.o_auth.with_raw_response.revoke_token(RevokeTokenRequest())
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type RevokeTokenResponse

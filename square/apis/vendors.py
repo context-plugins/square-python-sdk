@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -196,7 +197,7 @@ class AsyncVendors:
         self,
         body: BulkCreateVendorsRequest | BulkCreateVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkCreateVendorsResponse:
         """Creates one or more `Vendor <entity:Vendor>`__ objects to represent suppliers to a seller.
 
@@ -217,7 +218,7 @@ class AsyncVendors:
         self,
         body: BulkRetrieveVendorsRequest | BulkRetrieveVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkRetrieveVendorsResponse:
         """Retrieves one or more vendors of specified `Vendor <entity:Vendor>`__ IDs.
 
@@ -238,7 +239,7 @@ class AsyncVendors:
         self,
         body: BulkUpdateVendorsRequest | BulkUpdateVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpdateVendorsResponse:
         """Updates one or more of existing `Vendor <entity:Vendor>`__ objects as suppliers to a seller.
 
@@ -259,7 +260,7 @@ class AsyncVendors:
         self,
         body: CreateVendorRequest | CreateVendorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateVendorResponse:
         """Creates a single `Vendor <entity:Vendor>`__ object to represent a supplier to a seller.
 
@@ -277,7 +278,7 @@ class AsyncVendors:
         return unwrap(await self._with_raw_response.create_vendor(body, request_options=request_options))
 
     async def retrieve_vendor(
-        self, vendor_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, vendor_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveVendorResponse:
         """Retrieves the vendor of a specified `Vendor <entity:Vendor>`__ ID.
 
@@ -297,7 +298,7 @@ class AsyncVendors:
         self,
         body: SearchVendorsRequest | SearchVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> SearchVendorsResponse:
         """Searches for vendors using a filter against supported `Vendor <entity:Vendor>`__ properties and a supported
         sorter.
@@ -320,7 +321,7 @@ class AsyncVendors:
         vendor_id: str,
         body: UpdateVendorRequest | UpdateVendorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateVendorResponse:
         """Updates an existing `Vendor <entity:Vendor>`__ object as a supplier to a seller.
 
@@ -538,7 +539,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BulkCreateVendorsRequest | BulkCreateVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkCreateVendorsResponse, RawError]:
         """Creates one or more `Vendor <entity:Vendor>`__ objects to represent suppliers to a seller.
 
@@ -565,7 +566,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BulkRetrieveVendorsRequest | BulkRetrieveVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkRetrieveVendorsResponse, RawError]:
         """Retrieves one or more vendors of specified `Vendor <entity:Vendor>`__ IDs.
 
@@ -592,7 +593,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: BulkUpdateVendorsRequest | BulkUpdateVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpdateVendorsResponse, RawError]:
         """Updates one or more of existing `Vendor <entity:Vendor>`__ objects as suppliers to a seller.
 
@@ -619,7 +620,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: CreateVendorRequest | CreateVendorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateVendorResponse, RawError]:
         """Creates a single `Vendor <entity:Vendor>`__ object to represent a supplier to a seller.
 
@@ -643,7 +644,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         )
 
     async def retrieve_vendor(
-        self, vendor_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, vendor_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveVendorResponse, RawError]:
         """Retrieves the vendor of a specified `Vendor <entity:Vendor>`__ ID.
 
@@ -668,7 +669,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         body: SearchVendorsRequest | SearchVendorsRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[SearchVendorsResponse, RawError]:
         """Searches for vendors using a filter against supported `Vendor <entity:Vendor>`__ properties and a supported
         sorter.
@@ -697,7 +698,7 @@ class AsyncVendorsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         vendor_id: str,
         body: UpdateVendorRequest | UpdateVendorRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateVendorResponse, RawError]:
         """Updates an existing `Vendor <entity:Vendor>`__ object as a supplier to a seller.
 

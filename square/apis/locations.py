@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -124,7 +125,7 @@ class AsyncLocations:
         self,
         body: CreateLocationRequest | CreateLocationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateLocationResponse:
         """Creates a `location <https://developer.squareup.com/docs/locations-api>`__. Creating new locations allows for
         separate configuration of receipt layouts, item prices, and sales reports. Developers can use locations to
@@ -145,7 +146,9 @@ class AsyncLocations:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.create_location(body, request_options=request_options))
 
-    async def list_locations(self, *, request_options: RequestOptionsOrDict | None = None) -> ListLocationsResponse:
+    async def list_locations(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ListLocationsResponse:
         """Provides details about all of the seller's `locations <https://developer.squareup.com/docs/locations-api>`__,
         including those with an inactive status. Locations are listed alphabetically by ``name``.
 
@@ -161,7 +164,7 @@ class AsyncLocations:
         return unwrap(await self._with_raw_response.list_locations(request_options=request_options))
 
     async def retrieve_location(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLocationResponse:
         """Retrieves details of a single location. Specify "main" as the location ID to retrieve details of the `main
         location <https://developer.squareup.com/docs/locations-api#about-the-main-location>`__.
@@ -183,7 +186,7 @@ class AsyncLocations:
         location_id: str,
         body: UpdateLocationRequest | UpdateLocationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateLocationResponse:
         """Updates a `location <https://developer.squareup.com/docs/locations-api>`__.
 
@@ -318,7 +321,7 @@ class AsyncLocationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         self,
         body: CreateLocationRequest | CreateLocationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateLocationResponse, RawError]:
         """Creates a `location <https://developer.squareup.com/docs/locations-api>`__. Creating new locations allows for
         separate configuration of receipt layouts, item prices, and sales reports. Developers can use locations to
@@ -346,7 +349,7 @@ class AsyncLocationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def list_locations(
-        self, *, request_options: RequestOptionsOrDict | None = None
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[ListLocationsResponse, RawError]:
         """Provides details about all of the seller's `locations <https://developer.squareup.com/docs/locations-api>`__,
         including those with an inactive status. Locations are listed alphabetically by ``name``.
@@ -367,7 +370,7 @@ class AsyncLocationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def retrieve_location(
-        self, location_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLocationResponse, RawError]:
         """Retrieves details of a single location. Specify "main" as the location ID to retrieve details of the `main
         location <https://developer.squareup.com/docs/locations-api#about-the-main-location>`__.
@@ -394,7 +397,7 @@ class AsyncLocationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         location_id: str,
         body: UpdateLocationRequest | UpdateLocationRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateLocationResponse, RawError]:
         """Updates a `location <https://developer.squareup.com/docs/locations-api>`__.
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -32,7 +34,7 @@ from .apis.locations import Locations
 from .apis.loyalty import Loyalty
 from .apis.merchant_custom_attributes import MerchantCustomAttributes
 from .apis.merchants import Merchants
-from .apis.oauth import Oauth
+from .apis.o_auth import OAuth
 from .apis.order_custom_attributes import OrderCustomAttributes
 from .apis.orders import Orders
 from .apis.payments import Payments
@@ -59,12 +61,15 @@ from .core import (
     AuthorizationCodeTokenSource,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     OAuth2RefreshableScheme,
     RawClient,
     RefreshableTokenSource,
     RetryOptionsOrDict,
+    SdkHook,
+    SdkHooksDict,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
 from .server.environment import Environment
@@ -78,15 +83,25 @@ class SquareClient(BaseSquareClient[RawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
         oauth2: AuthorizationCodeCredentialsOrDict[Oauth2Scope] | None = None,
         oauth2_token_source: RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2Scope]] | None = None,
-        oauth2_client_secret: str | None = None,
+        oauth2_client_secret: str | Callable[[], str] | None = None,
     ) -> None:
-        super().__init__(environment=environment, base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            environment=environment,
+            base_url=base_url,
+            timeout=timeout,
+            retry_options=retry_options,
+            logging_options=logging_options,
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "SquareClient/2.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -96,10 +111,78 @@ class SquareClient(BaseSquareClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if oauth2_client_secret is None:
+            oauth2_client_secret = os.environ.get("SQUARE_OAUTH2_CLIENT_SECRET", "").strip() or None
         self._auth = AuthSchemes(
             oauth2=(
                 OAuth2RefreshableScheme(
-                    credentials=AuthorizationCodeCredentials[Oauth2Scope].coerce(oauth2),
+                    credentials=AuthorizationCodeCredentials[Oauth2Scope].coerce(
+                        oauth2,
+                        default_scopes=[
+                            "ADDON_CONFIGURATIONS_READ",
+                            "ADDON_CONFIGURATIONS_WRITE",
+                            "APPOINTMENTS_ALL_READ",
+                            "APPOINTMENTS_ALL_WRITE",
+                            "APPOINTMENTS_BUSINESS_SETTINGS_READ",
+                            "APPOINTMENTS_READ",
+                            "APPOINTMENTS_WRITE",
+                            "BANK_ACCOUNTS_READ",
+                            "CASH_DRAWER_READ",
+                            "CHANNELS_CREATE",
+                            "CHANNELS_READ",
+                            "CHANNELS_UPDATE",
+                            "CUSTOMERS_READ",
+                            "CUSTOMERS_WRITE",
+                            "DEVICES_READ",
+                            "DEVICE_CREDENTIAL_MANAGEMENT",
+                            "DISCOUNT_CODES_READ",
+                            "DISCOUNT_CODES_WRITE",
+                            "DISPUTES_READ",
+                            "DISPUTES_WRITE",
+                            "EMPLOYEES_READ",
+                            "EMPLOYEES_WRITE",
+                            "GIFTCARDS_READ",
+                            "GIFTCARDS_WRITE",
+                            "INVENTORY_READ",
+                            "INVENTORY_WRITE",
+                            "INVOICES_READ",
+                            "INVOICES_WRITE",
+                            "ITEMS_READ",
+                            "ITEMS_WRITE",
+                            "LOYALTY_READ",
+                            "LOYALTY_WRITE",
+                            "MERCHANT_PROFILE_READ",
+                            "MERCHANT_PROFILE_WRITE",
+                            "ONLINE_STORE_SITE_READ",
+                            "ONLINE_STORE_SNIPPETS_READ",
+                            "ONLINE_STORE_SNIPPETS_WRITE",
+                            "ORDERS_READ",
+                            "ORDERS_WRITE",
+                            "PAYMENTS_READ",
+                            "PAYMENTS_WRITE",
+                            "PAYMENTS_WRITE_ADDITIONAL_RECIPIENTS",
+                            "PAYMENTS_WRITE_IN_PERSON",
+                            "PAYMENTS_WRITE_SHARED_ONFILE",
+                            "PAYOUTS_READ",
+                            "PAYOUTS_WRITE",
+                            "PERMISSION_SETS_READ",
+                            "PERMISSION_SETS_WRITE",
+                            "RESERVATIONS_READ",
+                            "RESERVATIONS_WRITE",
+                            "RESTAURANT_CHECKS_READ",
+                            "SETTLEMENTS_READ",
+                            "SUBSCRIPTIONS_READ",
+                            "SUBSCRIPTIONS_WRITE",
+                            "TIMECARDS_READ",
+                            "TIMECARDS_SETTINGS_READ",
+                            "TIMECARDS_SETTINGS_WRITE",
+                            "TIMECARDS_WRITE",
+                            "VENDOR_READ",
+                            "VENDOR_WRITE",
+                            "BANK_ACCOUNTS_WRITE",
+                            "PAYMENT_METHODS_READ",
+                        ],
+                    ),
                     source=(
                         oauth2_token_source
                         if oauth2_token_source is not None
@@ -113,12 +196,12 @@ class SquareClient(BaseSquareClient[RawClient]):
                     ),
                 )
                 if oauth2 is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2")
             ),
             oauth2_client_secret=(
                 ApiKeyHeaderScheme("Authorization", oauth2_client_secret)
                 if oauth2_client_secret is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_client_secret")
             ),
         )
 
@@ -231,8 +314,8 @@ class SquareClient(BaseSquareClient[RawClient]):
         return Merchants(self._raw_client, self._server, self._auth)
 
     @cached_property
-    def oauth(self) -> Oauth:
-        return Oauth(self._raw_client, self._server, self._auth)
+    def o_auth(self) -> OAuth:
+        return OAuth(self._raw_client, self._server, self._auth)
 
     @cached_property
     def order_custom_attributes(self) -> OrderCustomAttributes:

@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -122,7 +123,7 @@ class AsyncGiftCardActivities:
         self,
         body: CreateGiftCardActivityRequest | CreateGiftCardActivityRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateGiftCardActivityResponse:
         """Creates a gift card activity to manage the balance or state of a `gift card <entity:GiftCard>`__. For
         example, create an ``ACTIVATE`` activity to activate a gift card with an initial balance before first use.
@@ -151,7 +152,7 @@ class AsyncGiftCardActivities:
         limit: int | None = None,
         cursor: str | None = None,
         sort_order: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListGiftCardActivitiesResponse:
         """Lists gift card activities. By default, you get gift card activities for all gift cards in the seller's
         account. You can optionally specify query parameters to filter the list. For example, you can get a list of gift
@@ -302,7 +303,7 @@ class AsyncGiftCardActivitiesWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         self,
         body: CreateGiftCardActivityRequest | CreateGiftCardActivityRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateGiftCardActivityResponse, RawError]:
         """Creates a gift card activity to manage the balance or state of a `gift card <entity:GiftCard>`__. For
         example, create an ``ACTIVATE`` activity to activate a gift card with an initial balance before first use.
@@ -337,7 +338,7 @@ class AsyncGiftCardActivitiesWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         limit: int | None = None,
         cursor: str | None = None,
         sort_order: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListGiftCardActivitiesResponse, RawError]:
         """Lists gift card activities. By default, you get gift card activities for all gift cards in the seller's
         account. You can optionally specify query parameters to filter the list. For example, you can get a list of gift

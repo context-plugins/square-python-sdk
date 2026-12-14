@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -426,7 +427,7 @@ class AsyncLocationCustomAttributes:
         self,
         body: BulkDeleteLocationCustomAttributesRequest | BulkDeleteLocationCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkDeleteLocationCustomAttributesResponse:
         """Deletes `custom attributes <entity:CustomAttribute>`__ for locations as a bulk operation. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -450,7 +451,7 @@ class AsyncLocationCustomAttributes:
         self,
         body: BulkUpsertLocationCustomAttributesRequest | BulkUpsertLocationCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BulkUpsertLocationCustomAttributesResponse:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for locations as a bulk operation. Use this
         endpoint to set the value of one or more custom attributes for one or more locations. A custom attribute is
@@ -482,7 +483,7 @@ class AsyncLocationCustomAttributes:
         self,
         body: CreateLocationCustomAttributeDefinitionRequest | CreateLocationCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreateLocationCustomAttributeDefinitionResponse:
         """Creates a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with locations. A custom
@@ -510,7 +511,7 @@ class AsyncLocationCustomAttributes:
         )
 
     async def delete_location_custom_attribute(
-        self, location_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteLocationCustomAttributeResponse:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a location. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -535,7 +536,7 @@ class AsyncLocationCustomAttributes:
         )
 
     async def delete_location_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> DeleteLocationCustomAttributeDefinitionResponse:
         """Deletes a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. Deleting a custom attribute definition also deletes the corresponding custom attribute from all
@@ -563,7 +564,7 @@ class AsyncLocationCustomAttributes:
         visibility_filter: VisibilityFilterOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListLocationCustomAttributeDefinitionsResponse:
         """Lists the location-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account. When all response pages are retrieved, the results include all custom attribute
@@ -601,7 +602,7 @@ class AsyncLocationCustomAttributes:
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListLocationCustomAttributesResponse:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a location. You can use the
         ``with_definitions`` query parameter to also retrieve custom attribute definitions in the same call. When all
@@ -649,7 +650,7 @@ class AsyncLocationCustomAttributes:
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RetrieveLocationCustomAttributeResponse:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a location. You can use the
         ``with_definition`` query parameter to also retrieve the custom attribute definition in the same call. To
@@ -684,7 +685,7 @@ class AsyncLocationCustomAttributes:
         )
 
     async def retrieve_location_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> RetrieveLocationCustomAttributeDefinitionResponse:
         """Retrieves a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. To retrieve a custom attribute definition created by another application, the ``visibility``
@@ -716,7 +717,7 @@ class AsyncLocationCustomAttributes:
         key: str,
         body: UpdateLocationCustomAttributeDefinitionRequest | UpdateLocationCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdateLocationCustomAttributeDefinitionResponse:
         """Updates a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to update the following fields: ``name``, ``description``, ``visibility``, or
@@ -747,7 +748,7 @@ class AsyncLocationCustomAttributes:
         key: str,
         body: UpsertLocationCustomAttributeRequest | UpsertLocationCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpsertLocationCustomAttributeResponse:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a location. Use this endpoint to set
         the value of a custom attribute for a specified location. A custom attribute is based on a custom attribute
@@ -1067,7 +1068,8 @@ class LocationCustomAttributesWithRawResponse(SecuredRawResponse[RawClient, Serv
             url_template=self._server.default("/v2/locations/{location_id}/custom-attributes/{key}"),
             path_params=[param[str]("location_id", location_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=json_decoder[RetrieveLocationCustomAttributeResponse],
@@ -1185,7 +1187,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: BulkDeleteLocationCustomAttributesRequest | BulkDeleteLocationCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkDeleteLocationCustomAttributesResponse, RawError]:
         """Deletes `custom attributes <entity:CustomAttribute>`__ for locations as a bulk operation. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -1215,7 +1217,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: BulkUpsertLocationCustomAttributesRequest | BulkUpsertLocationCustomAttributesRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BulkUpsertLocationCustomAttributesResponse, RawError]:
         """Creates or updates `custom attributes <entity:CustomAttribute>`__ for locations as a bulk operation. Use this
         endpoint to set the value of one or more custom attributes for one or more locations. A custom attribute is
@@ -1253,7 +1255,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         self,
         body: CreateLocationCustomAttributeDefinitionRequest | CreateLocationCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreateLocationCustomAttributeDefinitionResponse, RawError]:
         """Creates a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to define a custom attribute that can be associated with locations. A custom
@@ -1285,7 +1287,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_location_custom_attribute(
-        self, location_id: str, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, location_id: str, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteLocationCustomAttributeResponse, RawError]:
         """Deletes a `custom attribute <entity:CustomAttribute>`__ associated with a location. To delete a custom
         attribute owned by another application, the ``visibility`` setting must be ``VISIBILITY_READ_WRITE_VALUES``.
@@ -1312,7 +1314,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def delete_location_custom_attribute_definition(
-        self, key: str, *, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[DeleteLocationCustomAttributeDefinitionResponse, RawError]:
         """Deletes a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. Deleting a custom attribute definition also deletes the corresponding custom attribute from all
@@ -1342,7 +1344,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         visibility_filter: VisibilityFilterOrStr | None = None,
         limit: int | None = None,
         cursor: str | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListLocationCustomAttributeDefinitionsResponse, RawError]:
         """Lists the location-related `custom attribute definitions <entity:CustomAttributeDefinition>`__ that belong to
         a Square seller account. When all response pages are retrieved, the results include all custom attribute
@@ -1385,7 +1387,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         limit: int | None = None,
         cursor: str | None = None,
         with_definitions: bool | None = False,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListLocationCustomAttributesResponse, RawError]:
         """Lists the `custom attributes <entity:CustomAttribute>`__ associated with a location. You can use the
         ``with_definitions`` query parameter to also retrieve custom attribute definitions in the same call. When all
@@ -1435,7 +1437,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         *,
         with_definition: bool | None = False,
         version: int | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RetrieveLocationCustomAttributeResponse, RawError]:
         """Retrieves a `custom attribute <entity:CustomAttribute>`__ associated with a location. You can use the
         ``with_definition`` query parameter to also retrieve the custom attribute definition in the same call. To
@@ -1465,7 +1467,8 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
             url_template=self._server.default("/v2/locations/{location_id}/custom-attributes/{key}"),
             path_params=[param[str]("location_id", location_id), param[str]("key", key)],
             query_params=[
-                param[bool | None]("with_definition", with_definition), param[int | None]("version", version)
+                param[bool | None]("with_definition", with_definition),
+                param[int | None]("version", version),
             ],
             auth_scheme=self._auth.oauth2,
             decoder=async_json_decoder[RetrieveLocationCustomAttributeResponse],
@@ -1474,7 +1477,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         )
 
     async def retrieve_location_custom_attribute_definition(
-        self, key: str, *, version: int | None = None, request_options: RequestOptionsOrDict | None = None
+        self, key: str, *, version: int | None = None, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[RetrieveLocationCustomAttributeDefinitionResponse, RawError]:
         """Retrieves a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ from a Square
         seller account. To retrieve a custom attribute definition created by another application, the ``visibility``
@@ -1508,7 +1511,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpdateLocationCustomAttributeDefinitionRequest | UpdateLocationCustomAttributeDefinitionRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdateLocationCustomAttributeDefinitionResponse, RawError]:
         """Updates a location-related `custom attribute definition <entity:CustomAttributeDefinition>`__ for a Square
         seller account. Use this endpoint to update the following fields: ``name``, ``description``, ``visibility``, or
@@ -1544,7 +1547,7 @@ class AsyncLocationCustomAttributesWithRawResponse(SecuredRawResponse[AsyncRawCl
         key: str,
         body: UpsertLocationCustomAttributeRequest | UpsertLocationCustomAttributeRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpsertLocationCustomAttributeResponse, RawError]:
         """Creates or updates a `custom attribute <entity:CustomAttribute>`__ for a location. Use this endpoint to set
         the value of a custom attribute for a specified location. A custom attribute is based on a custom attribute

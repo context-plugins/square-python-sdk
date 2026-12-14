@@ -25,7 +25,7 @@ from .locations import AsyncLocations, Locations
 from .loyalty import AsyncLoyalty, Loyalty
 from .merchant_custom_attributes import AsyncMerchantCustomAttributes, MerchantCustomAttributes
 from .merchants import AsyncMerchants, Merchants
-from .oauth import AsyncOauth, Oauth
+from .o_auth import AsyncOAuth, OAuth
 from .order_custom_attributes import AsyncOrderCustomAttributes, OrderCustomAttributes
 from .orders import AsyncOrders, Orders
 from .payments import AsyncPayments, Payments
@@ -71,7 +71,7 @@ __all__ = [
     "AsyncLoyalty",
     "AsyncMerchantCustomAttributes",
     "AsyncMerchants",
-    "AsyncOauth",
+    "AsyncOAuth",
     "AsyncOrderCustomAttributes",
     "AsyncOrders",
     "AsyncPayments",
@@ -113,7 +113,7 @@ __all__ = [
     "Loyalty",
     "MerchantCustomAttributes",
     "Merchants",
-    "Oauth",
+    "OAuth",
     "OrderCustomAttributes",
     "Orders",
     "Payments",

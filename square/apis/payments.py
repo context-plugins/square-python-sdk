@@ -6,6 +6,7 @@ from ..auth import AsyncAuthSchemes, AuthSchemes
 from ..core import (
     ApiResult,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RawError,
     RequestOptionsOrDict,
@@ -276,7 +277,7 @@ class AsyncPayments:
         self._with_raw_response = AsyncPaymentsWithRawResponse(client, server, auth)
 
     async def cancel_payment(
-        self, payment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CancelPaymentResponse:
         """Cancels (voids) a payment. You can use this endpoint to cancel a payment with the APPROVED ``status``.
 
@@ -296,7 +297,7 @@ class AsyncPayments:
         self,
         body: CancelPaymentByIdempotencyKeyRequest | CancelPaymentByIdempotencyKeyRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CancelPaymentByIdempotencyKeyResponse:
         """Cancels (voids) a payment identified by the idempotency key that is specified in the request.
 
@@ -329,7 +330,7 @@ class AsyncPayments:
         payment_id: str,
         body: CompletePaymentRequest | CompletePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CompletePaymentResponse:
         """Completes (captures) a payment. By default, payments are set to complete immediately after they are created.
 
@@ -353,7 +354,7 @@ class AsyncPayments:
         self,
         body: CreatePaymentRequest | CreatePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CreatePaymentResponse:
         """Creates a payment using the provided source. You can use this endpoint to charge a card (credit/debit card or
         Square gift card) or record a payment that the seller received outside of Square (cash payment from a buyer or a
@@ -375,7 +376,7 @@ class AsyncPayments:
         return unwrap(await self._with_raw_response.create_payment(body, request_options=request_options))
 
     async def get_payment(
-        self, payment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> GetPaymentResponse:
         """Retrieves details for a specific payment.
 
@@ -409,7 +410,7 @@ class AsyncPayments:
         updated_at_begin_time: str | None = None,
         updated_at_end_time: str | None = None,
         sort_field: ListPaymentsRequestSortFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ListPaymentsResponse:
         """Retrieves a list of payments taken by the account making the request.
 
@@ -485,7 +486,7 @@ class AsyncPayments:
         payment_id: str,
         body: UpdatePaymentRequest | UpdatePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> UpdatePaymentResponse:
         """Updates a payment with the APPROVED status. You can update the ``amount_money`` and ``tip_money`` using this
         endpoint.
@@ -779,7 +780,7 @@ class PaymentsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_payment(
-        self, payment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CancelPaymentResponse, RawError]:
         """Cancels (voids) a payment. You can use this endpoint to cancel a payment with the APPROVED ``status``.
 
@@ -805,7 +806,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CancelPaymentByIdempotencyKeyRequest | CancelPaymentByIdempotencyKeyRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CancelPaymentByIdempotencyKeyResponse, RawError]:
         """Cancels (voids) a payment identified by the idempotency key that is specified in the request.
 
@@ -842,7 +843,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         payment_id: str,
         body: CompletePaymentRequest | CompletePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CompletePaymentResponse, RawError]:
         """Completes (captures) a payment. By default, payments are set to complete immediately after they are created.
 
@@ -873,7 +874,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         self,
         body: CreatePaymentRequest | CreatePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CreatePaymentResponse, RawError]:
         """Creates a payment using the provided source. You can use this endpoint to charge a card (credit/debit card or
         Square gift card) or record a payment that the seller received outside of Square (cash payment from a buyer or a
@@ -901,7 +902,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def get_payment(
-        self, payment_id: str, *, request_options: RequestOptionsOrDict | None = None
+        self, payment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[GetPaymentResponse, RawError]:
         """Retrieves details for a specific payment.
 
@@ -940,7 +941,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         updated_at_begin_time: str | None = None,
         updated_at_end_time: str | None = None,
         sort_field: ListPaymentsRequestSortFieldOrStr | None = None,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[ListPaymentsResponse, RawError]:
         """Retrieves a list of payments taken by the account making the request.
 
@@ -1018,7 +1019,7 @@ class AsyncPaymentsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         payment_id: str,
         body: UpdatePaymentRequest | UpdatePaymentRequestDict,
         *,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[UpdatePaymentResponse, RawError]:
         """Updates a payment with the APPROVED status. You can update the ``amount_money`` and ``tip_money`` using this
         endpoint.
